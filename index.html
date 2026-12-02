@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talagang Green Bus | Electric Bus Routes, Stops & Timings</title>
+<meta name="description" content="Talagang Green Bus (Electric Bus) routes, bus stops and timings for Nakka Kahout–Bypass Chowk, Talagang–Multan Khurd and Talagang–Tarhadda.">
+<meta name="keywords" content="Talagang Green Bus, Talagang Electric Bus, Green Bus Routes in Talagang, Talagang Bus Timings, Talagang Electric Bus Schedule">
+<meta name="theme-color" content="#075B40">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Talagang Green Bus — Routes, Stops & Timings">
+<meta property="og:description" content="Explore Talagang's electric Green Bus routes, stops and schedules in one place.">
+<meta property="og:image" content="assets/images/og.svg">
+<link rel="icon" href="assets/logo/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Talagang Green Bus","description":"Routes, stops and timings of the electric Green Bus service in Talagang, Punjab, Pakistan."}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="header" id="header">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="Talagang Green Bus home">
+      <img class="logo" src="assets/logo/logo.svg" alt="Mati logo" width="44" height="44" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-fallback',textContent:'TGB'}))">
+      <span class="brand-name">TALAGANG <b>GREEN BUS</b></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#routes">Routes</a><a href="#timings">Timings</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <span class="ind" aria-hidden="true"></span>
+    </nav>
+    <a class="btn btn-lime hide-sm" href="#routes">Explore Routes</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
+  </div>
+  <div class="mnav" id="mnav">
+    <a href="#routes">Routes</a><a href="#timings">Timings</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a class="btn btn-lime" href="#routes">Explore Routes</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow rv">Electric public transport · Talagang, Punjab</p>
+      <h1 class="rv">Moving Talagang Towards a <span>Greener Future.</span></h1>
+      <p class="lead rv">Explore Talagang's Electric Green Bus Service. Find routes, stops, and schedules — all in one place.</p>
+      <div class="cta rv">
+        <a class="btn btn-primary" href="#routes">Explore Bus Routes</a>
+        <a class="btn btn-ghost" href="#timings">View Timings</a>
+      </div>
+      <p class="today rv" id="today"></p>
+    </div>
+    <div class="hero-art rv" aria-hidden="true">
+      <div class="sun"></div>
+      <svg class="bus bus-hero" viewBox="0 0 320 130"><use href="#busSym"/></svg>
+      <div class="hroad"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="routes">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Three routes · Six directions · PTC Electric Bus (TLG)</p><h2>Green Bus Routes</h2>
+      <p class="sub">Each route runs in both directions. Select a card to see its complete stop sequence, then open the timetable.</p></div>
+    <div class="tools rv">
+      <label class="field"><span>Quick search</span><input id="q" type="search" placeholder="Search a stop or destination…" autocomplete="off"></label>
+      <div class="finder"><span class="ftitle">Find your route</span>
+        <select id="fFrom" aria-label="Starting stop"></select><span class="arrow">→</span><select id="fTo" aria-label="Destination"></select>
+        <button class="btn btn-primary sm" id="fGo">Find</button></div>
+    </div>
+    <div class="result" id="result" role="status" aria-live="polite"></div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="sec alt" id="timings">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Schedules</p><h2>Bus Timings</h2>
+      <p class="sub">Choose a route, direction and trip. All timings are from the official source and are scheduled times, not live positions.</p></div>
+    <div class="tabs rv" id="tabs" role="tablist"></div>
+    <div class="dirs rv" id="dirs"></div>
+    <div class="tt rv" id="tt" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="sec" id="compare">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">At a glance</p><h2>Compare Routes</h2></div>
+    <div class="scroller rv"><table class="cmp" id="cmp"></table></div>
+  </div>
+</section>
+
+<section class="road-sec" aria-hidden="true"><div class="road"><svg class="bus rbus" id="rbus" viewBox="0 0 320 130"><use href="#busSym"/></svg><div class="dash"></div></div></section>
+
+<section class="sec alt" id="about">
+  <div class="wrap about">
+    <div class="rv"><p class="eyebrow">About the service</p><h2>A Smarter, Cleaner Way to Travel.</h2>
+      <p class="sub">Electric buses bring modern, quieter and cleaner public transport to everyday journeys.</p></div>
+    <div class="feat">
+      <article class="rv"><span class="ic">🌿</span><h3>Cleaner environment</h3><p>Electric buses produce no tailpipe emissions on the road.</p></article>
+      <article class="rv"><span class="ic">♻️</span><h3>Sustainable mobility</h3><p>Shared transport helps cities move more people with less impact.</p></article>
+      <article class="rv"><span class="ic">🚌</span><h3>Convenient transport</h3><p>Fixed routes and stops make travel easier to plan.</p></article>
+      <article class="rv"><span class="ic">✨</span><h3>Modern experience</h3><p>Quiet, smooth rides on a modern electric fleet.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap narrow">
+    <div class="head rv"><p class="eyebrow">Good to know</p><h2>Frequently Asked Questions</h2></div>
+    <details class="rv"><summary>Where does the route information come from?</summary><p>All route names, stops and timings are taken from the official Punjab e-Transit route planner. This site does not add its own data.</p></details>
+    <details class="rv"><summary>Is there live bus tracking on this website?</summary><p>No. This website shows published route and timing information only. It does not show live bus positions.</p></details>
+    <details class="rv"><summary>Do the buses run in both directions?</summary><p>Yes — each of the three routes has an outward and a return journey, which makes six directions in total.</p></details>
+    <details class="rv"><summary>What if a timing or stop is missing?</summary><p>It is marked “Not available”. Please check the official source linked in the footer for the latest information.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="wrap fgrid">
+    <div class="fbrand">
+      <div class="brand light"><img class="logo" src="assets/logo/logo.svg" alt="" width="44" height="44" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-fallback',textContent:'TGB'}))"><span class="brand-name">TALAGANG <b>GREEN BUS</b></span></div>
+      <p>An independent public information website about the electric Green Bus routes, stops and timings in Talagang.</p>
+    </div>
+    <div><h4>Navigate</h4><a href="#home">Home</a><a href="#routes">Routes</a><a href="#timings">Timings</a><a href="#about">About</a></div>
+    <div><h4>Routes</h4><a href="#routes" data-open="r1">Nakka Kahout to Bypass Chowk</a><a href="#routes" data-open="r2">Talagang to Multan Khurd</a><a href="#routes" data-open="r3">Talagang to Tarhadda</a></div>
+    <div><h4>Official source</h4><a href="https://etransit.punjab.gov.pk/public/route-planner?city=118&amp;line=79" target="_blank" rel="noopener">Punjab e-Transit route planner ↗</a></div>
+  </div>
+  <div class="wrap fbottom"><span>© <span id="yr"></span> Talagang Green Bus. Not an official government website.</span><span class="credit"><img src="assets/logo/logo.svg" alt="" width="22" height="22" class="mini-logo">Designed &amp; Developed by <b>Mati</b></span></div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="sheet"><button class="x" id="mClose" aria-label="Close">✕</button><div id="mBody"></div></div>
+</div>
+<button class="top" id="top" aria-label="Back to top">↑</button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="busSym" viewBox="0 0 320 130">
+<rect x="8" y="14" width="300" height="86" rx="20" fill="#10A66A"/><rect x="8" y="64" width="300" height="36" rx="0" fill="#075B40"/>
+<rect x="8" y="14" width="300" height="86" rx="20" fill="none"/>
+<rect x="26" y="28" width="52" height="34" rx="8" fill="#EAF7F0"/><rect x="86" y="28" width="52" height="34" rx="8" fill="#EAF7F0"/><rect x="146" y="28" width="52" height="34" rx="8" fill="#EAF7F0"/><rect x="206" y="28" width="52" height="34" rx="8" fill="#EAF7F0"/>
+<path d="M266 28h26a10 10 0 0 1 10 10v24h-36z" fill="#CFEFE0"/>
+<rect x="26" y="70" width="140" height="8" rx="4" fill="#B7E36A"/>
+<text x="176" y="78" font-family="Arial" font-weight="700" font-size="11" fill="#B7E36A">GREEN BUS</text>
+<path d="M120 8h50l6 6h-62z" fill="#075B40"/>
+<g><circle cx="76" cy="104" r="18" fill="#17231F"/><circle cx="76" cy="104" r="8" fill="#B7E36A"/>
+<circle cx="238" cy="104" r="18" fill="#17231F"/><circle cx="238" cy="104" r="8" fill="#B7E36A"/></g>
+<rect x="300" y="84" width="10" height="8" rx="3" fill="#B7E36A"/>
+</symbol></defs></svg>
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
