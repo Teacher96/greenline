@@ -95,6 +95,40 @@
         <label>Direction<select id="trackDir" aria-label="Tracker direction"></select></label>
       </div>
       <div id="trackerContent"></div>
+
+      <div class="transit-map-card">
+        <div class="transit-map-head">
+          <div><span class="map-kicker">Journey map</span><h3>Animated Route Map</h3><p>Watch the scheduled journey move stop-to-stop. The map is a clean schematic and is not geographically to scale.</p></div>
+          <div class="map-legend" aria-label="Map legend"><span><i class="lg-dot passed"></i>Passed</span><span><i class="lg-dot next"></i>Next</span><span><i class="lg-dot bus"></i>Bus</span></div>
+        </div>
+        <div class="map-viewport" id="transitMap" aria-label="Animated schematic route map">
+          <svg id="routeSvg" viewBox="0 0 1000 360" role="img" aria-labelledby="mapTitle mapDesc">
+            <title id="mapTitle">Green Bus scheduled route map</title>
+            <desc id="mapDesc">A schematic route showing bus stops in travel order and the scheduled position of the bus.</desc>
+            <defs>
+              <linearGradient id="routeGrad" x1="0" x2="1"><stop offset="0" stop-color="#075B40"/><stop offset="1" stop-color="#10A66A"/></linearGradient>
+              <filter id="busGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <g id="mapBus"><rect x="-26" y="-14" width="52" height="28" rx="9" fill="#075B40"/><rect x="-16" y="-9" width="13" height="8" rx="2" fill="#B7E36A"/><rect x="3" y="-9" width="13" height="8" rx="2" fill="#B7E36A"/><circle cx="-15" cy="14" r="5" fill="#17231F"/><circle cx="15" cy="14" r="5" fill="#17231F"/><path d="M-28 4H28" stroke="#10A66A" stroke-width="3"/></g>
+            </defs>
+            <path id="routeShadow" d="M60 180 C190 80 290 280 420 170 S670 70 820 180 S920 250 940 180" fill="none" stroke="#d9e9e1" stroke-width="22" stroke-linecap="round"/>
+            <path id="routePath" d="M60 180 C190 80 290 280 420 170 S670 70 820 180 S920 250 940 180" fill="none" stroke="url(#routeGrad)" stroke-width="8" stroke-linecap="round"/>
+            <path id="routeProgress" d="M60 180 C190 80 290 280 420 170 S670 70 820 180 S920 250 940 180" fill="none" stroke="#B7E36A" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 1000"/>
+            <g id="stopLayer"></g>
+            <g id="mapBusWrap" filter="url(#busGlow)" transform="translate(60 180)"><use href="#mapBus"/></g>
+          </svg>
+          <div class="map-tooltip" id="mapTooltip" hidden></div>
+        </div>
+        <div class="map-bottom">
+          <div><strong id="mapCurrent">Select a route to begin</strong><span id="mapMeta">Scheduled position</span></div>
+          <div class="map-actions"><button class="map-action" id="mapFocus" type="button">Center bus</button><button class="map-action" id="shareTrip" type="button">Share trip</button></div>
+        </div>
+      </div>
+
+      <div class="departure-strip" id="departureStrip">
+        <div class="departure-title"><span class="map-kicker">At a glance</span><strong>Upcoming departures</strong><small>Based on the published timetable</small></div>
+        <div class="departure-items" id="departureItems"></div>
+      </div>
+
       <div class="tracker-note"><b>Important:</b> This is not GPS/live vehicle tracking. It uses the published bus timings already on this website, so the status is an estimated schedule status and may differ if a bus is delayed.</div>
     </div>
   </div>
@@ -252,7 +286,49 @@ function renderTracker(){
  trackContent.innerHTML=`<div class="tracker-status"><div class="status-main"><div class="status-icon">${icon}</div><div><strong>${statusText}</strong><span>Trip ${active.ti+1} · departed ${esc(trip[0])} from ${esc(norm(d.stops[0]))}</span></div></div><div class="status-count"><small>${current===times.length-1?'Journey status':'Next stop in'}</small><div class="countdown ${current===times.length-1?'ready':''}">${current===times.length-1?'ARRIVED':fmtDuration(remaining)}</div></div></div><div class="progress-shell" aria-label="Journey progress"><div class="progress-fill" style="width:${(progress*100).toFixed(1)}%"></div></div><ol class="track-list">${list}</ol>`;
  trackUpdated.textContent=`Scheduled journey · refreshed ${new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})}`;
 }
-fillTrackerSelectors();trackRoute.onchange=()=>{trackRI=+trackRoute.value;trackDI=0;fillTrackDirs();renderTracker()};trackDir.onchange=()=>{trackDI=+trackDir.value;renderTracker()};renderTracker();setInterval(renderTracker,1000);
+
+/* animated schematic route map + modern transit-style departure strip */
+const routeSvg=$('#routeSvg'),stopLayer=$('#stopLayer'),mapBusWrap=$('#mapBusWrap'),routePath=$('#routePath'),routeProgress=$('#routeProgress'),mapCurrent=$('#mapCurrent'),mapMeta=$('#mapMeta'),departureItems=$('#departureItems'),mapTooltip=$('#mapTooltip');
+const mapFocus=$('#mapFocus'),shareTrip=$('#shareTrip');
+function pointOnRoute(i,total){
+  const pts=[];
+  for(let k=0;k<total;k++){const t=total===1?.5:k/(total-1);const x=60+(880*t);const y=180 + Math.sin(t*Math.PI*3.2)*72 + Math.sin(t*Math.PI*1.1)*18;pts.push({x,y})}
+  return pts[i]||pts[0];
+}
+function smoothPoint(a,b,p){return{x:a.x+(b.x-a.x)*p,y:a.y+(b.y-a.y)*p}}
+function drawMap(){
+  const d=D.routes[trackRI].directions[trackDI]; const total=d.stops.length; stopLayer.innerHTML='';
+  d.stops.forEach((st,i)=>{const p=pointOnRoute(i,total);const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','map-stop');g.setAttribute('transform',`translate(${p.x} ${p.y})`);g.dataset.i=i;g.innerHTML=`<circle class="map-stop-halo" r="14"></circle><circle class="map-stop-dot" r="6"></circle><text y="-17" text-anchor="middle">${esc(norm(st)).slice(0,22)}${norm(st).length>22?'…':''}</text><title>${esc(norm(st))}</title>`;g.addEventListener('click',()=>{mapTooltip.hidden=false;mapTooltip.innerHTML=`<b>${esc(norm(st))}</b><span>Stop ${i+1} of ${total}</span><span>Scheduled: ${esc((D.routes[trackRI].directions[trackDI].trips[0]||[])[i]||'—')}</span>`;});stopLayer.appendChild(g)});
+  routePath.setAttribute('d',`M ${pointOnRoute(0,total).x} ${pointOnRoute(0,total).y} `+d3Curve(total));
+  routeProgress.setAttribute('d',routePath.getAttribute('d'));
+}
+function d3Curve(total){let out='';for(let i=1;i<total;i++){const p0=pointOnRoute(i-1,total),p1=pointOnRoute(i,total);const mx=(p0.x+p1.x)/2;out+=`Q ${mx} ${p0.y} ${p1.x} ${p1.y} `}return out}
+function updateMap(){
+  const d=D.routes[trackRI].directions[trackDI]; const st=trackerState(d); let tripIndex=st.active?.ti ?? st.next?.ti ?? 0; const trip=d.trips[tripIndex];
+  if(!trip){return}
+  const times=trip.map(dateAtTime); const nowSec=st.nowSec; let idx=0,p=0;
+  if(st.active){for(let i=0;i<times.length-1;i++){const a=times[i].getTime()/1000,b=times[i+1].getTime()/1000;if(nowSec>=a&&nowSec<=b){idx=i;p=(nowSec-a)/Math.max(1,b-a);break}} if(nowSec>=times[times.length-1].getTime()/1000){idx=times.length-1;p=0}}
+  else if(st.next){idx=0;p=0}
+  const a=pointOnRoute(idx,d.stops.length),b=pointOnRoute(Math.min(idx+1,d.stops.length-1),d.stops.length),pos=smoothPoint(a,b,p);
+  mapBusWrap.setAttribute('transform',`translate(${pos.x} ${pos.y})`);
+  const totalLen=routePath.getTotalLength(); const progress=st.active?Math.max(0,Math.min(1,(nowSec-times[0].getTime()/1000)/(times[times.length-1].getTime()/1000-times[0].getTime()/1000))):0; routeProgress.style.strokeDasharray=`${totalLen*progress} ${totalLen}`;
+  [...stopLayer.children].forEach((g,i)=>{g.classList.toggle('passed',i<idx);g.classList.toggle('current',i===idx);g.classList.toggle('next',i===idx+1)});
+  mapCurrent.textContent=st.active?`At / approaching: ${norm(d.stops[Math.min(idx+1,d.stops.length-1)])}`:`Next journey: ${norm(d.stops[0])}`;
+  mapMeta.textContent=st.active?`Trip ${tripIndex+1} · scheduled ${trip[Math.min(idx+1,d.stops.length-1)]}`:`Trip ${tripIndex+1} · departs ${trip[0]}`;
+  if(!mapTooltip.matches(':hover')) mapTooltip.hidden=true;
+  renderDepartures(d);
+}
+function renderDepartures(d){
+  const now=nowM(); const rows=[];
+  d.trips.forEach((t,i)=>{const m=mins(t[0]); if(m>=now) rows.push({i,t,m})});
+  departureItems.innerHTML=(rows.length?rows.slice(0,4):[{i:0,t:d.trips[0],tomorrow:true}]).map((x,k)=>`<div class="departure-item"><span>${x.tomorrow?'Tomorrow':'Trip '+(x.i+1)}</span><strong>${x.t[0]}</strong><small>${x.tomorrow?'First scheduled departure':'From '+esc(norm(d.stops[0]))}</small></div>`).join('');
+}
+function refreshMap(){drawMap();updateMap()}
+trackRoute.addEventListener('change',()=>setTimeout(refreshMap,0));trackDir.addEventListener('change',()=>setTimeout(refreshMap,0));
+mapFocus.onclick=()=>routeSvg.closest('.map-viewport').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+shareTrip.onclick=async()=>{const r=D.routes[trackRI],d=r.directions[trackDI],url=location.href.split('#')[0]+`#tracking?route=${r.id}&direction=${trackDI}`;const text=`Talagang Green Bus — ${d.label}`;try{if(navigator.share)await navigator.share({title:'Talagang Green Bus',text,url});else{await navigator.clipboard.writeText(url);shareTrip.textContent='Link copied';setTimeout(()=>shareTrip.textContent='Share trip',1600)}}catch(e){}};
+refreshMap();
+const mapTimer=setInterval(()=>{updateMap()},1000);
 /* compare */
 $('#cmp').innerHTML=`<thead><tr><th>Route</th><th>Direction</th><th>Stops</th><th>Trips</th><th>First</th><th>Last</th></tr></thead><tbody>`+D.routes.flatMap(r=>r.directions.map(d=>`<tr><td><b>${r.no}</b></td><td>${esc(d.label)}</td><td>${d.stops.length}</td><td>${d.trips.length}</td><td>${first(d)}</td><td>${last(d)}</td></tr>`)).join('')+'</tbody>';
 /* search + finder */
