@@ -1,0 +1,11 @@
+{
+  "name":"Talagang Green Bus V4",
+  "short_name":"Green Bus",
+  "description":"Talagang Green Bus V4 routes, stops, timetables and schedule-based journey information.",
+  "start_url":"./index.html#home",
+  "display":"standalone",
+  "background_color":"#F7FAF8",
+  "theme_color":"#075B40",
+  "orientation":"portrait-primary",
+  "icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
