@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talagang Green Bus | Electric Bus Routes, Stops, Timings & Live Schedule</title>
+<meta name="description" content="Talagang Green Bus (Electric Bus): plan your trip, see route maps, stops and timings for Nakka Kahout–Bypass Chowk, Talagang–Multan Khurd and Talagang–Tarhadda.">
+<meta name="keywords" content="Talagang Green Bus, Talagang Electric Bus, Green Bus Routes in Talagang, Talagang Bus Timings, Talagang Electric Bus Schedule">
+<meta name="theme-color" content="#075B40"><meta name="color-scheme" content="light dark"><meta name="mobile-web-app-capable" content="yes"><meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website"><meta property="og:title" content="Talagang Green Bus — Plan, Map & Timings"><meta property="og:description" content="Plan your trip on Talagang's electric Green Bus. Routes, stops, countdowns and schedules in one place.">
+<link rel="icon" href="{{LOGO}}" type="image/svg+xml">
+<style>
+{{CSS}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Talagang Green Bus","description":"Routes, stops and timings of the electric Green Bus service in Talagang, Punjab, Pakistan."}</script>
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true"><svg class="bus" viewBox="0 0 320 130"><use href="#busSym"/></svg><p>TALAGANG <b>GREEN BUS</b></p></div>
+<div class="progress" id="progress"></div>
+<noscript><style>.loader{display:none}.rv{opacity:1;transform:none;filter:none}</style></noscript>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="header" id="header"><div class="wrap bar">
+  <a class="brand" href="#home" aria-label="Talagang Green Bus home"><img class="logo" src="{{LOGO}}" alt="Mati logo" width="42" height="42"><span class="brand-name">TALAGANG <b>GREEN BUS</b></span></a>
+  <nav class="nav" aria-label="Main"><a href="#plan">Plan</a><a href="#lines">Lines</a><a href="#explore">Map &amp; Timetable</a><a href="#info">Info</a><span class="ind" aria-hidden="true"></span></nav>
+  <div class="tr"><button class="ib" id="fsBtn" aria-label="Change text size">Aa</button><button class="ib" id="thBtn" aria-label="Toggle dark mode">🌙</button></div>
+</div></header>
+
+<main id="main">
+<section class="hero" id="home">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <i class="leaf" style="--x:8%;--s:14px;--t:11s;--dl:0s"></i><i class="leaf" style="--x:30%;--s:10px;--t:14s;--dl:3s"></i><i class="leaf" style="--x:52%;--s:16px;--t:12s;--dl:1s"></i><i class="leaf" style="--x:74%;--s:11px;--t:15s;--dl:5s"></i><i class="leaf" style="--x:92%;--s:13px;--t:10s;--dl:2s"></i>
+  <div class="wrap">
+    <div class="hero-top">
+      <div><p class="eyebrow">Electric public transport · Talagang, Punjab</p>
+        <h1 id="h1">Moving Talagang Towards a <span class="g">Greener Future.</span></h1>
+        <p class="lead">Explore Talagang's Electric Green Bus Service. Find routes, stops, and schedules — all in one place.</p>
+        <div class="status" id="status"></div></div>
+      <div class="hero-art" aria-hidden="true"><svg class="bus" viewBox="0 0 320 130"><use href="#busSym"/></svg><div class="hroad"></div></div>
+    </div>
+    <div class="planner rv" id="plan">
+      <h2 class="ptitle">Plan your trip</h2>
+      <div class="pgrid"><div class="ft">
+        <label>From<select id="fFrom" aria-label="Starting stop"></select></label>
+        <button class="swap" id="swap" aria-label="Swap start and destination">⇅</button>
+        <label>To<select id="fTo" aria-label="Destination stop"></select></label></div>
+        <button class="btn btn-primary arrow" id="fGo">Find buses</button>
+      </div>
+      <div class="recent" id="recent"></div>
+      <div class="result" id="result" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="lines"><div class="wrap">
+  <div class="head rv"><p class="eyebrow">3 routes · 6 directions</p><h2>Green Bus Lines</h2><p class="sub">Pick a line to open its animated map and full timetable.</p></div>
+  <div class="lines" id="cards"></div><div class="dots" id="ldots" aria-hidden="true"></div>
+</div></section>
+
+<section class="sec alt" id="explore"><div class="wrap">
+  <div class="head rv"><p class="eyebrow">Interactive</p><h2>Map &amp; Timetable</h2></div>
+  <div class="xbar rv"><div class="lps" id="lpills"></div><div class="seg" id="dseg"></div></div>
+  <div class="xtabs rv" id="xtabs" role="tablist"><button role="tab" data-t="map" aria-selected="true">🗺️ Live map</button><button role="tab" data-t="tt" aria-selected="false">🕐 Timetable</button></div>
+  <div id="pmap" class="rv">
+    <div class="eta-row"><div class="eta"><small id="etaL"></small><b id="eta">--:--:--</b></div><div class="msgs" id="msgs"></div></div>
+    <div class="mapcard">
+      <div class="mapbar"><div class="seg2" id="vseg"><button data-v="diag" aria-pressed="true">Route diagram</button><button data-v="g" aria-pressed="false">Google Map of Talagang</button></div><span class="clock" id="clock"></span><button class="btn btn-ghost sm jump" id="jump">🚌 Jump to bus</button></div>
+      <div class="mapbox" id="mapbox"></div>
+      <div class="gbox" id="gbox" hidden><div id="gframe"></div><p>This is Google Maps for the Talagang area. Individual bus-stop pins are not plotted because the official route data does not include stop coordinates. <a href="https://www.google.com/maps/search/?api=1&amp;query=Talagang%2C+Punjab%2C+Pakistan" target="_blank" rel="noopener" style="color:var(--e);font-weight:700">Open in Google Maps ↗</a></p></div>
+      <div class="stopinfo" id="stopInfo"></div>
+    </div>
+  </div>
+  <div id="ptt" class="rv" hidden></div>
+</div></section>
+
+<section class="road-sec" id="roadSec" aria-hidden="true"><div class="hills"></div><div class="bubble" id="bubble"><span id="bmsg">🚏 Waiting at the stop…</span></div><div class="road"><div class="dash"></div></div><svg class="bus rbus" id="rbus" viewBox="0 0 320 130"><use href="#busSym"/></svg></section>
+
+<section class="sec" id="info"><div class="wrap info">
+  <div class="rv"><p class="eyebrow">About the service</p><h2>A Smarter, Cleaner Way to Travel.</h2><p class="sub">Electric buses bring modern, quieter and cleaner public transport to everyday journeys.</p>
+    <div class="feat"><article><span>🌿</span><h3>Cleaner air</h3><p>No tailpipe emissions on the road.</p></article><article><span>♻️</span><h3>Sustainable</h3><p>Shared transport, lighter footprint.</p></article><article><span>🚌</span><h3>Convenient</h3><p>Fixed routes and stops.</p></article><article><span>✨</span><h3>Modern</h3><p>Quiet, smooth electric rides.</p></article></div></div>
+  <div class="rv" id="faq"><p class="eyebrow">Good to know</p><h2 style="margin-bottom:16px">Quick answers</h2>
+    <details><summary>Where does the information come from?</summary><p>Route names, stops and timings come from the official Punjab e-Transit route planner. This site adds no data of its own.</p></details>
+    <details><summary>Is this live bus tracking?</summary><p>No. Countdowns and bus positions are calculated from the published timetable and Pakistan time. A delayed bus will not show as delayed.</p></details>
+    <details><summary>Do buses run both ways?</summary><p>Yes. Each of the three routes has an outward and a return direction.</p></details>
+    <details><summary>Why is there no pin for each stop on Google Maps?</summary><p>The official route data lists stop names and times but not coordinates, so stops are shown in the route diagram instead.</p></details></div>
+</div></section>
+</main>
+
+<footer class="footer"><div class="wrap">
+  <div class="fg"><div><div class="brand"><img class="logo" src="{{LOGO}}" alt="" width="42" height="42"><span class="brand-name">TALAGANG <b>GREEN BUS</b></span></div><p>An independent public information website for the electric Green Bus service in Talagang. Not an official government website.</p></div>
+  <div><a href="https://etransit.punjab.gov.pk/public/route-planner?city=118&amp;line=79" target="_blank" rel="noopener">Official Punjab e-Transit route planner ↗</a></div></div>
+  <div class="fb"><span>© <span id="yr"></span> Talagang Green Bus</span><span class="credit"><img src="{{LOGO}}" alt="" width="22" height="22">Designed &amp; Developed by <b>Mati</b></span></div>
+</div></footer>
+
+<nav class="bnav" aria-label="Quick navigation"><a href="#plan"><span>📍</span>Plan</a><a href="#lines"><span>🚌</span>Lines</a><a href="#explore"><span>🗺️</span>Map</a><a href="#info"><span>ℹ️</span>Info</a></nav>
+<button class="top" id="top" aria-label="Back to top">↑</button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="busSym" viewBox="0 0 320 130">
+<rect x="8" y="14" width="300" height="86" rx="20" fill="#10A66A"/><rect x="8" y="64" width="300" height="36" fill="#075B40"/>
+<rect x="26" y="28" width="52" height="34" rx="8" fill="#EAF7F0"/><rect x="86" y="28" width="52" height="34" rx="8" fill="#EAF7F0"/><rect x="146" y="28" width="52" height="34" rx="8" fill="#EAF7F0"/><rect x="206" y="28" width="52" height="34" rx="8" fill="#EAF7F0"/>
+<path d="M266 28h26a10 10 0 0 1 10 10v24h-36z" fill="#CFEFE0"/><rect x="26" y="70" width="140" height="8" rx="4" fill="#B7E36A"/>
+<text x="176" y="78" font-family="Arial" font-weight="700" font-size="11" fill="#B7E36A">GREEN BUS</text><path d="M120 8h50l6 6h-62z" fill="#075B40"/>
+<g class="wheel"><circle cx="76" cy="104" r="18" fill="#17231F"/><circle cx="76" cy="104" r="9" fill="#B7E36A"/><path d="M76 96v16M68 104h16" stroke="#17231F" stroke-width="3" stroke-linecap="round"/></g>
+<g class="wheel"><circle cx="238" cy="104" r="18" fill="#17231F"/><circle cx="238" cy="104" r="9" fill="#B7E36A"/><path d="M238 96v16M230 104h16" stroke="#17231F" stroke-width="3" stroke-linecap="round"/></g>
+<rect x="300" y="84" width="10" height="8" rx="3" fill="#B7E36A"/></symbol></defs></svg>
+<script>
+{{DATA}}
+</script>
+<script>
+{{JS}}
+</script>
+</body>
+</html>
