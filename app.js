@@ -25,10 +25,11 @@ const partOf=t=>{const m=/(\d+):(\d+)\s*(AM|PM)/i.exec(t),h=(m[1]%12)+(/PM/i.tes
 const tf=t=>lang==='ur'?`${t.slice(0,5)} ${partOf(t)}`:t;
 const fmtS=s=>tf(fmtT(s));
 const flap=t=>[...t].map((c,i)=>`<i style="--i:${i}">${c}</i>`).join('');
-const flapT=t=>`<span class="flap">${flap(t.slice(0,5))}</span><span class="ap">${lang==='ur'?partOf(t):t.slice(6)}</span>`;
+const flapT=t=>lang==='ur'?`<span class="bt">${tf(t)}</span>`:`<span class="flap">${flap(t.slice(0,5))}</span><span class="ap">${t.slice(6)}</span>`;
 const E={
+cFirst:x=>'First bus '+x,cLast:x=>'Last bus '+x,aBig:'Aa',aNorm:'Aa',
 skip:'Skip to content',brand:'TALAGANG <b>GREEN BUS</b>',nPlan:'Plan',nLines:'Lines',nExplore:'Map & Timetable',nInfo:'Info',nFb:'Feedback',bPlan:'Plan',bLines:'Lines',bMap:'Map',bInfo:'Info',bFb:'Feedback',
-aTheme:'Toggle dark mode',aFs:'Change text size',aLang:'Switch to Urdu',aHome:'Talagang Green Bus home',aNav:'Main',aQuick:'Quick navigation',aTop:'Back to top',aSwap:'Swap start and destination',
+aTheme:'Toggle dark mode',aFs:'Change text size',aLang:'Switch to Urdu',aHome:'Talagang Green Bus home',aNav:'Main',aQuick:'Quick navigation',aTop:'Back to top',aSwap:'Swap start and destination',aMail:'Email',aWa:'WhatsApp',aCall:'Call',
 eyebrow:'Electric public transport · Talagang, Punjab',h1a:'Moving Talagang Towards a',h1b:'Greener Future.',lead:"Explore Talagang's Electric Green Bus Service. Find routes, stops, and schedules — all in one place.",
 pTitle:'Plan your trip',lFrom:'From',lTo:'To',find:'Find buses',phFrom:()=>narrow()?'📍 From: select a stop…':'Select start stop…',phTo:()=>narrow()?'🏁 To: select a stop…':'Select destination…',recent:'Recent',
 kLines:'3 routes · 6 directions',hLines:'Green Bus Lines',sLines:'Pick a line to open its animated map and full timetable.',
@@ -53,41 +54,42 @@ sDone:f=>`Last bus has passed · first tomorrow ${f}`,sDep:'Departing now',sArr:
 mArr:(k,x)=>`✅ Trip ${k} is arriving at ${x}`,mDep:(k,x,y)=>`🚀 Trip ${k} has <b>departed ${x}</b> — on its way to ${y}`,mLeft:(k,x,a,y,w)=>`🚌 Trip ${k} left ${x} ${a} — <b>on the way to ${y}</b>, arriving ${w}`,mArrived:(k,x,tm)=>`✅ Trip ${k} arrived at ${x} at ${tm}`,mNext:(k,x,tm,w)=>`🚏 Next bus (Trip ${k}) departs ${x} at ${tm} — ${w}`,mEnd:f=>`🌙 Today's scheduled service has ended. First bus tomorrow: ${f}`,
 etaA:x=>`Arrives at ${x} in`,etaD:x=>`Next departure from ${x} in`,etaE:'Service ended',clock:'Pakistan time ',
 hint:'👆 Tap any stop on the diagram to see its next buses.',nextBuses:'Next buses',noMore:f=>`No more buses today. First tomorrow: ${f}`,close:'Close',stopAria:(n,k,t)=>`${n}, stop ${k} of ${t}`,svgAria:l=>`Route diagram for ${l}`,board:'BOARD',alight:'GET OFF',
-ttMeta:(s,t,f,l)=>`<b>${s}</b> stops · <b>${t}</b> trips · first <b>${f}</b> · last <b>${l}</b>`,ttChoose:x=>`Choose a trip — departs ${x}`,trip:n=>`Trip ${n}`,ttStops:n=>`Trip ${n} — stops with live countdown`,full:'Show full timetable (all trips)',fullH:'Hide full timetable (all trips)',swipe:'Swipe sideways to see all trips →',stopH:'Stop',note5:'The official page lists Tarhadda twice and shows extra columns (Trip 10–18) containing only Tarhadda times. Here, each trip shows its Tarhadda arrival time.',
+ttMeta:(s,t,f,l)=>`<b>${s}</b> stops · <b>${t}</b> trips · first <b>${f}</b> · last <b>${l}</b>`,ttChoose:x=>`Choose a trip — departs ${x}`,trip:n=>`Trip ${n}`,ttStops:n=>`Trip ${n} — stops with live countdown`,full:'Show full timetable (all trips)',fullH:'Hide full timetable (all trips)',swipe:'Swipe sideways to see all trips →',stopH:'Stop',note5:'The official page lists Tarhadda twice and shows extra columns (Trip 9–16) containing only Tarhadda times. Here, each trip shows its Tarhadda arrival time.',
 direct:l=>`Direct · ${l}`,pride:(n,m)=>`${n} stops · about ${m} min on board`,pnone:(a,f)=>`No more buses from ${a} today. First tomorrow: ${f}`,vmap:'🗺️ View on map',share:'🔗 Share',copied:'✅ Link copied',
 chg:c=>`One change at ${c}`,chgT:(h,tm)=>`Total about ${h} · arrive ${tm}`,chgS:(n,l,d,a)=>`<b>Route ${n}</b> (${l}) — depart <b>${d}</b>, arrive ${a}`,chgH:'Based on timetable times; allow a little extra time to change buses.',
 pNo:(a,b)=>`No bus connection found from ${a} to ${b} in the available timetable.`,pTwo:'Please choose two different stops.',cdPast:'departed',cdNow:'now'},
 U={
-skip:'مواد پر جائیں',brand:'تلہ گنگ <b>گرین بس</b>',nPlan:'پلان',nLines:'روٹس',nExplore:'نقشہ و ٹائم ٹیبل',nInfo:'معلومات',nFb:'رائے',bPlan:'پلان',bLines:'روٹس',bMap:'نقشہ',bInfo:'معلومات',bFb:'رائے',
-aTheme:'ڈارک موڈ تبدیل کریں',aFs:'تحریر کا سائز تبدیل کریں',aLang:'انگریزی میں تبدیل کریں',aHome:'تلہ گنگ گرین بس ہوم',aNav:'مین مینو',aQuick:'فوری نیویگیشن',aTop:'اوپر جائیں',aSwap:'روانگی اور منزل بدلیں',
-eyebrow:'الیکٹرک پبلک ٹرانسپورٹ · تلہ گنگ، پنجاب',h1a:'تلہ گنگ کو',h1b:'سرسبز مستقبل کی جانب گامزن کریں۔',lead:'تلہ گنگ کی الیکٹرک گرین بس سروس دریافت کریں۔ روٹس، اسٹاپس اور اوقات — سب کچھ ایک ہی جگہ۔',
-pTitle:'اپنا سفر پلان کریں',lFrom:'کہاں سے',lTo:'کہاں تک',find:'بسیں تلاش کریں',phFrom:'📍 کہاں سے: اسٹاپ منتخب کریں…',phTo:'🏁 کہاں تک: اسٹاپ منتخب کریں…',recent:'حالیہ',
-kLines:'3 روٹس · 6 سمتیں',hLines:'گرین بس روٹس',sLines:'کسی روٹ کو منتخب کریں تاکہ اس کا متحرک نقشہ اور مکمل ٹائم ٹیبل کھلے۔',
-kExplore:'انٹرایکٹو',hExplore:'نقشہ اور ٹائم ٹیبل',tabMap:'🗺️ لائیو نقشہ',tabTT:'🕐 ٹائم ٹیبل',vDiag:'روٹ کا خاکہ',vG:'تلہ گنگ کا گوگل نقشہ',jump:'🚌 بس تک جائیں',
-gnote:'یہ تلہ گنگ کے علاقے کا گوگل نقشہ ہے۔ سرکاری ڈیٹا میں اسٹاپس کے کوآرڈینیٹس شامل نہیں، اس لیے ہر بس اسٹاپ کا نشان نہیں لگایا گیا۔',gopen:'گوگل میپس میں کھولیں ↗',
-rb0:'🚏 اسٹاپ پر انتظار…',rb1:'🚌 روانہ ہو گئی — راستے میں!',rb2:'🌿 صاف ستھری الیکٹرک توانائی پر رواں',rb3:'📍 اگلا اسٹاپ قریب ہے',rb4:'✅ پہنچ گئی — گرین سفر کا شکریہ!',
-kAbout:'سروس کے بارے میں',hAbout:'سفر کا ایک بہتر اور صاف ستھرا طریقہ۔',sAbout:'الیکٹرک بسیں روزمرہ سفر کے لیے جدید، پرسکون اور صاف ستھری پبلک ٹرانسپورٹ فراہم کرتی ہیں۔',
-f1t:'صاف ہوا',f1d:'سڑک پر کوئی دھواں نہیں۔',f2t:'پائیدار',f2d:'مشترکہ سفر، ماحول پر کم بوجھ۔',f3t:'آسان',f3d:'مقررہ روٹس اور اسٹاپس۔',f4t:'جدید',f4d:'خاموش اور آرام دہ الیکٹرک سفر۔',
-kFaq:'جاننے کی باتیں',hFaq:'فوری جوابات',q1:'معلومات کہاں سے لی گئی ہیں؟',a1:'روٹس کے نام، اسٹاپس اور اوقات پنجاب ای ٹرانزٹ کے سرکاری روٹ پلانر سے لیے گئے ہیں۔ اس ویب سائٹ نے اپنی طرف سے کوئی معلومات شامل نہیں کیں۔',
-q2:'کیا یہ لائیو بس ٹریکنگ ہے؟',a2:'نہیں۔ کاؤنٹ ڈاؤن اور بس کی پوزیشن شائع شدہ ٹائم ٹیبل اور پاکستانی وقت کے مطابق نکالی جاتی ہے۔ اگر کوئی بس لیٹ ہو تو وہ یہاں لیٹ نظر نہیں آئے گی۔',
-q3:'کیا بسیں دونوں طرف چلتی ہیں؟',a3:'جی ہاں۔ تینوں روٹس کی آنے اور جانے کی الگ الگ سمتیں ہیں۔',q4:'گوگل میپ پر ہر اسٹاپ کا نشان کیوں نہیں ہے؟',a4:'سرکاری ڈیٹا میں اسٹاپس کے نام اور اوقات تو ہیں مگر ان کے کوآرڈینیٹس نہیں، اس لیے اسٹاپس روٹ کے خاکے میں دکھائے گئے ہیں۔',
-kFb:'آپ کی رائے اہم ہے',hFb:'آپ کا تجربہ کیسا رہا؟',sFb:'ہمیں بتائیں کہ آپ کو یہ ویب سائٹ کیسی لگی۔ آپ کی رائے ہمیں تلہ گنگ کے ہر شہری کے لیے اسے مزید بہتر بنانے میں مدد دیتی ہے۔',fbRate:'آپ کی ریٹنگ',fbLike:'آپ کو کیا پسند آیا؟',fbMsg:'آپ کا پیغام',fbMsgPh:'آپ کو کیا پسند آیا؟ ہم کیا بہتر کر سکتے ہیں؟',fbName:'نام (اختیاری)',fbEmail:'ای میل (اختیاری — تاکہ ہم جواب دے سکیں)',fbSendT:'رائے بھیجیں',fbMailAlt:'ای میل ایپ سے بھیجنا چاہتے ہیں؟ یہاں سے بھیجیں',fbPriv:'آپ کی رائے صرف ویب سائٹ کے مالک کو نجی طور پر بھیجی جاتی ہے۔',fbDoneT:'شکریہ!',fbDoneD:'آپ کی رائے بھیج دی گئی ہے۔ آپ کا سفر خوشگوار اور سرسبز ہو! 🌿',fbAgain:'ایک اور رائے بھیجیں',
-rl1:'بہت خراب',rl2:'ٹھیک ہے',rl3:'اچھا',rl4:'بہت اچھا',rl5:'شاندار',tg1:'استعمال میں آسان',tg2:'درست اوقات',tg3:'خوبصورت ڈیزائن',tg4:'نقشہ اور روٹس',tg5:'اردو زبان',tg6:'بہتری کی ضرورت',
-fp0:'اسٹاپ پر انتظار',fp1:'روانہ ہو گئے',fp2:'راستے میں',fp3:'تقریباً پہنچ گئے',fp4:'بھیجنے کے لیے تیار!',e1:'براہِ کرم مختصر پیغام لکھیں۔',e2:'براہِ کرم درست ای میل لکھیں یا خالی چھوڑ دیں۔',e3:'ابھی بھیجا نہیں جا سکا۔ دوبارہ کوشش کریں یا اپنی ای میل ایپ استعمال کریں۔',e4:'دوبارہ بھیجنے سے پہلے ایک منٹ انتظار کریں۔',sending:'بھیجا جا رہا ہے…',
-fDesc:'تلہ گنگ میں الیکٹرک گرین بس سروس کے روٹس، اسٹاپس اور اوقات کے لیے ایک آزاد عوامی معلوماتی ویب سائٹ۔ یہ سرکاری ویب سائٹ نہیں ہے۔',fContact:'رابطہ کریں',fSrc:'پنجاب ای ٹرانزٹ کا سرکاری روٹ پلانر ↗',fCopy:'تلہ گنگ گرین بس',fCredit:'ڈیزائن اور ڈیولپمنٹ: <b>Mati</b>',
-title:'تلہ گنگ گرین بس | الیکٹرک بس روٹس، اسٹاپس، اوقات اور لائیو شیڈول',desc:'تلہ گنگ گرین بس (الیکٹرک بس): اپنا سفر پلان کریں، ناکہ کہوٹ سے بائی پاس چوک، تلہ گنگ سے ملتان خورد اور تلہ گنگ سے ترہڈہ کے روٹس، اسٹاپس اور اوقات دیکھیں۔',
-lt1:'ایک منٹ سے کم',mn:m=>`${m} منٹ`,hm:(h,r)=>r?`${h} گھنٹے ${r} منٹ`:`${h} گھنٹے`,inH:s=>s<60?'ایک منٹ سے بھی کم وقت میں':human(s)+' میں',agoH:s=>s<60?'ابھی ابھی':Math.floor(s/60)+' منٹ پہلے',
-stRun:n=>n>1?`اس وقت ${n} بسیں سڑک پر ہیں`:'اس وقت 1 بس سڑک پر ہے',stNext:(a,tm,w)=>`اگلی روانگی: ${a} · ${tm} (${w})`,stEnd:'آج کی شیڈول سروس ختم ہو چکی ہے',
-facts1:(a,b)=>`${a} / ${b} اسٹاپس`,facts2:(a,b)=>`${a} / ${b} ٹرپس`,cardAria:n=>`${n} کا نقشہ اور ٹائم ٹیبل کھولیں`,
-clRun:n=>n>1?`${n} بسیں چل رہی ہیں`:'ایک بس چل رہی ہے',clNext:w=>`اگلی بس ${w}`,clEnd:'سروس ختم',
-sDone:f=>`آخری بس گزر چکی ہے · کل پہلی بس ${f}`,sDep:'ابھی روانہ ہو رہی ہے',sArr:'ابھی پہنچ رہی ہے',sNear:(w,p)=>`بس راستے میں ہے · ${w} پہنچے گی${p}`,sNextD:(w,tm,p)=>`اگلی بس ${w} روانہ ہوگی · ${tm}${p}`,sNextA:(w,tm,p)=>`اگلی بس ${w} پہنچے گی · ${tm}${p}`,sPrev:a=>` · آخری بس ${a}`,
-mArr:(k,x)=>`✅ ٹرپ ${k} ${x} پر پہنچ رہی ہے`,mDep:(k,x,y)=>`🚀 ٹرپ ${k} <b>${x} سے روانہ ہو چکی ہے</b> — ${y} کی طرف جا رہی ہے`,mLeft:(k,x,a,y,w)=>`🚌 ٹرپ ${k} ${x} سے ${a} روانہ ہوئی — <b>${y} کی طرف رواں دواں</b>، ${w} پہنچے گی`,mArrived:(k,x,tm)=>`✅ ٹرپ ${k} ${tm} پر ${x} پہنچ گئی`,mNext:(k,x,tm,w)=>`🚏 اگلی بس (ٹرپ ${k}) ${x} سے ${tm} پر روانہ ہوگی — ${w}`,mEnd:f=>`🌙 آج کی شیڈول سروس ختم ہو چکی ہے۔ کل پہلی بس: ${f}`,
-etaA:x=>`${x} پہنچنے میں باقی وقت`,etaD:x=>`${x} سے اگلی روانگی میں باقی وقت`,etaE:'سروس ختم',clock:'پاکستانی وقت ',
-hint:'👆 اگلی بسیں دیکھنے کے لیے خاکے میں کسی بھی اسٹاپ پر ٹیپ کریں۔',nextBuses:'اگلی بسیں',noMore:f=>`آج مزید بسیں نہیں ہیں۔ کل پہلی بس: ${f}`,close:'بند کریں',stopAria:(n,k,t)=>`${n}، اسٹاپ ${k} از ${t}`,svgAria:l=>`${l} کا روٹ خاکہ`,board:'سوار ہوں',alight:'اتریں',
-ttMeta:(s,t,f,l)=>`<b>${s}</b> اسٹاپس · <b>${t}</b> ٹرپس · پہلی بس <b>${f}</b> · آخری بس <b>${l}</b>`,ttChoose:x=>`ٹرپ منتخب کریں — ${x} سے روانگی`,trip:n=>`ٹرپ ${n}`,ttStops:n=>`ٹرپ ${n} — اسٹاپس اور لائیو کاؤنٹ ڈاؤن`,full:'مکمل ٹائم ٹیبل دکھائیں (تمام ٹرپس)',fullH:'مکمل ٹائم ٹیبل چھپائیں',swipe:'← تمام ٹرپس دیکھنے کے لیے سائیڈ کی طرف سوائپ کریں',stopH:'اسٹاپ',note5:'سرکاری صفحہ ترہڈہ کو دو بار دکھاتا ہے اور اضافی کالمز (ٹرپ 10 تا 18) دیتا ہے جن میں صرف ترہڈہ کے اوقات ہیں۔ یہاں ہر ٹرپ کے لیے ترہڈہ پر پہنچنے کا وقت دکھایا گیا ہے۔',
-direct:l=>`براہِ راست · ${l}`,pride:(n,m)=>`${n} اسٹاپس · بس میں تقریباً ${m} منٹ`,pnone:(a,f)=>`آج ${a} سے مزید بسیں نہیں ہیں۔ کل پہلی بس: ${f}`,vmap:'🗺️ نقشے پر دیکھیں',share:'🔗 شیئر کریں',copied:'✅ لنک کاپی ہو گیا',
-chg:c=>`${c} پر ایک بار بس تبدیل کریں`,chgT:(h,tm)=>`کل وقت تقریباً ${h} · پہنچنے کا وقت ${tm}`,chgS:(n,l,d,a)=>`<b>روٹ ${n}</b> (${l}) — روانگی <b>${d}</b>، آمد ${a}`,chgH:'یہ اوقات ٹائم ٹیبل پر مبنی ہیں؛ بس بدلنے کے لیے تھوڑا اضافی وقت رکھیں۔',
-pNo:(a,b)=>`دستیاب ٹائم ٹیبل میں ${a} سے ${b} تک کوئی بس رابطہ نہیں ملا۔`,pTwo:'براہِ کرم دو مختلف اسٹاپس منتخب کریں۔',cdPast:'روانہ ہو گئی',cdNow:'ابھی'};
+cFirst:x=>`پہلی بس ${x}`,cLast:x=>`آخری بس ${x}`,aBig:'بڑا',aNorm:'عام',
+skip:'اصل صفحے پر جائیں',brand:'تلہ گنگ <b>گرین بس</b>',nPlan:'بس تلاش کریں',nLines:'روٹ',nExplore:'اوقات اور نقشہ',nInfo:'معلومات',nFb:'آپ کی رائے',bPlan:'تلاش',bLines:'روٹ',bMap:'اوقات',bInfo:'معلومات',bFb:'رائے',
+aTheme:'رنگ بدلیں',aFs:'لکھائی کا سائز بدلیں',aLang:'انگریزی',aHome:'پہلا صفحہ',aNav:'مینو',aQuick:'جلدی راستہ',aTop:'اوپر جائیں',aSwap:'جگہیں بدلیں',aMail:'ای میل',aWa:'واٹس ایپ',aCall:'فون کریں',
+eyebrow:'بجلی سے چلنے والی بسیں · تلہ گنگ',h1a:'تلہ گنگ کو',h1b:'سرسبز مستقبل کی طرف لے چلیں۔',lead:'تلہ گنگ کی بجلی والی گرین بس کے روٹ، اسٹاپ اور اوقات — سب کچھ ایک ہی جگہ۔',
+pTitle:'آپ کو کہاں جانا ہے؟',lFrom:'کہاں سے',lTo:'کہاں تک',find:'بس دیکھیں',phFrom:'📍 کہاں سے چلنا ہے؟ اسٹاپ چنیں',phTo:'🏁 کہاں جانا ہے؟ اسٹاپ چنیں',recent:'پچھلی تلاش',
+kLines:'تین روٹ',hLines:'ہماری بس سروس',sLines:'اپنا روٹ چنیں اور اس کے اوقات دیکھیں۔',
+kExplore:'اوقات',hExplore:'بسوں کے اوقات اور نقشہ',tabMap:'🗺️ نقشہ',tabTT:'🕐 اوقات',vDiag:'راستے کا نقشہ',vG:'گوگل نقشہ',jump:'🚌 بس کی جگہ',
+gnote:'یہ تلہ گنگ کا گوگل نقشہ ہے۔',gopen:'گوگل میپ کھولیں ↗',
+rb0:'🚏 اسٹاپ پر انتظار…',rb1:'🚌 بس چل پڑی!',rb2:'🌿 صاف ستھرا سفر جاری ہے',rb3:'📍 اگلا اسٹاپ آنے والا ہے',rb4:'✅ منزل آ گئی — شکریہ!',
+kAbout:'ہمارے بارے میں',hAbout:'سفر کا آسان اور صاف طریقہ',sAbout:'بجلی والی بسیں دھوئیں اور شور کے بغیر چلتی ہیں۔ یہ روزانہ کے سفر کا صاف اور آرام دہ ذریعہ ہیں۔',
+f1t:'صاف ہوا',f1d:'دھواں نہیں۔',f2t:'ماحول دوست',f2d:'کم نقصان۔',f3t:'آسان',f3d:'مقررہ روٹ۔',f4t:'آرام دہ',f4d:'خاموش سفر۔',
+kFaq:'کچھ باتیں',hFaq:'آپ کے سوالوں کے جواب',q1:'یہ معلومات کہاں سے لی گئی ہیں؟',a1:'یہ سب معلومات پنجاب کی سرکاری ای ٹرانزٹ ویب سائٹ سے لی گئی ہیں۔ ہم نے اپنی طرف سے کچھ شامل نہیں کیا۔',
+q2:'کیا یہ بس کی اصل جگہ دکھاتی ہے؟',a2:'نہیں۔ بس کا باقی وقت مقررہ اوقات کے حساب سے بتایا جاتا ہے۔ اگر بس دیر سے چلے تو یہاں پتا نہیں چلے گا۔',
+q3:'کیا بس واپس بھی آتی ہے؟',a3:'جی ہاں۔ ہر روٹ پر بس جاتی بھی ہے اور واپس بھی آتی ہے۔',q4:'گوگل نقشے پر ہر اسٹاپ کیوں نہیں؟',a4:'سرکاری معلومات میں اسٹاپ کی جگہ شامل نہیں، اس لیے اسٹاپ راستے کے نقشے میں دکھائے گئے ہیں۔',
+kFb:'آپ کی رائے',hFb:'ویب سائٹ کیسی لگی؟',sFb:'ہمیں بتائیں کہ یہ ویب سائٹ آپ کو کیسی لگی۔ آپ کی رائے سے ہم اسے اور بہتر بنائیں گے۔',fbRate:'اپنی پسند بتائیں',fbLike:'کیا پسند آیا؟',fbMsg:'اپنی بات لکھیں',fbMsgPh:'یہاں لکھیں…',fbName:'نام (چاہیں تو)',fbEmail:'ای میل (چاہیں تو)',fbSendT:'رائے بھیجیں',fbMailAlt:'ای میل ایپ سے بھیجیں',fbPriv:'آپ کی رائے صرف ہمیں ملتی ہے۔',fbDoneT:'شکریہ!',fbDoneD:'آپ کی رائے ہمیں مل گئی ہے۔ اللہ آپ کا سفر آسان کرے! 🌿',fbAgain:'ایک اور رائے لکھیں',
+rl1:'بہت برا',rl2:'ٹھیک ٹھاک',rl3:'اچھا',rl4:'بہت اچھا',rl5:'بہت ہی اچھا',tg1:'استعمال میں آسان',tg2:'ٹھیک اوقات',tg3:'خوبصورت',tg4:'نقشہ اور روٹ',tg5:'اردو زبان',tg6:'بہتری چاہیے',
+fp0:'شروع کریں',fp1:'چل پڑے',fp2:'راستے میں',fp3:'بس پہنچنے والے ہیں',fp4:'اب بھیج دیں!',e1:'پہلے اپنی بات لکھیں۔',e2:'ای میل ٹھیک نہیں ہے۔',e3:'ابھی رائے نہیں جا سکی۔ دوبارہ کوشش کریں یا ای میل ایپ سے بھیجیں۔',e4:'ایک منٹ بعد دوبارہ کوشش کریں۔',sending:'بھیج رہے ہیں…',
+fDesc:'تلہ گنگ کی بجلی والی گرین بس کے روٹ، اسٹاپ اور اوقات کی ایک عوامی معلوماتی ویب سائٹ۔ یہ سرکاری ویب سائٹ نہیں ہے۔',fContact:'رابطہ',fSrc:'سرکاری ویب سائٹ دیکھیں ↗',fCopy:'تلہ گنگ گرین بس',fCredit:'ڈیزائن اور ڈیولپمنٹ: <b>Mati</b>',
+title:'تلہ گنگ گرین بس | بجلی والی بسوں کے روٹ، اسٹاپ اور اوقات',desc:'تلہ گنگ گرین بس: اپنا سفر دیکھیں۔ ناکہ کہوٹ سے بائی پاس چوک، تلہ گنگ سے ملتان خورد اور تلہ گنگ سے ترہڈہ کے روٹ، اسٹاپ اور اوقات۔',
+lt1:'ایک منٹ سے کم',mn:m=>`${m} منٹ`,hm:(h,r)=>r?`${h} گھنٹے ${r} منٹ`:`${h} گھنٹے`,inH:s=>s<60?'ایک منٹ سے بھی کم میں':human(s)+' میں',agoH:s=>s<60?'ابھی':Math.floor(s/60)+' منٹ پہلے',
+stRun:n=>n>1?`اس وقت ${n} بسیں چل رہی ہیں`:'اس وقت 1 بس چل رہی ہے',stNext:(a,tm,w)=>`اگلی بس ${a} سے ${tm} پر چلے گی (${w})`,stEnd:'آج کی بسیں ختم ہو چکی ہیں',
+facts1:(a,b)=>`${a} اسٹاپ`,facts2:(a,b)=>`${a} بسیں`,cardAria:n=>`${n} کے اوقات اور نقشہ کھولیں`,
+clRun:n=>n>1?`${n} بسیں چل رہی ہیں`:'1 بس چل رہی ہے',clNext:w=>`اگلی بس ${w}`,clEnd:'آج کی بسیں ختم',
+sDone:f=>`آج کی آخری بس جا چکی۔ کل پہلی بس ${f}`,sDep:'ابھی چل رہی ہے',sArr:'ابھی پہنچ رہی ہے',sNear:(w,p)=>`بس آ رہی ہے · ${w} پہنچے گی${p}`,sNextD:(w,tm,p)=>`اگلی بس ${w} چلے گی · ${tm}${p}`,sNextA:(w,tm,p)=>`اگلی بس ${w} پہنچے گی · ${tm}${p}`,sPrev:a=>` · پچھلی بس ${a} گئی`,
+mArr:(k,x)=>`✅ بس ${k} ${x} پر پہنچ رہی ہے`,mDep:(k,x,y)=>`🚀 بس ${k} ${x} سے چل پڑی — ${y} کی طرف جا رہی ہے`,mLeft:(k,x,a,y,w)=>`🚌 بس ${k} ${x} سے ${a} چلی — اب ${y} کی طرف ہے، ${w} پہنچے گی`,mArrived:(k,x,tm)=>`✅ بس ${k} ${tm} پر ${x} پہنچ گئی`,mNext:(k,x,tm,w)=>`🚏 اگلی بس ${x} سے ${tm} پر چلے گی — ${w}`,mEnd:f=>`🌙 آج کی بسیں ختم۔ کل پہلی بس ${f} پر ملے گی`,
+etaA:x=>`${x} پہنچنے میں باقی`,etaD:x=>`${x} سے اگلی بس چلنے میں باقی`,etaE:'آج کی بسیں ختم',clock:'وقت ',
+hint:'👆 کسی اسٹاپ پر انگلی رکھیں، اگلی بسیں دیکھیں۔',nextBuses:'اگلی بسیں',noMore:f=>`آج مزید بس نہیں۔ کل پہلی بس: ${f}`,close:'بند',stopAria:(n,k,t)=>`${n}، اسٹاپ ${k} از ${t}`,svgAria:l=>`${l} کا نقشہ`,board:'یہاں چڑھیں',alight:'یہاں اتریں',
+ttMeta:(s,t,f,l)=>`<b>${s}</b> اسٹاپ · <b>${t}</b> بسیں · پہلی <b>${f}</b> · آخری <b>${l}</b>`,ttChoose:x=>`بس چنیں — ${x} سے چلنے کا وقت`,trip:n=>`بس ${n}`,ttStops:n=>`بس ${n} — ہر اسٹاپ کا وقت`,full:'سارے اوقات دیکھیں',fullH:'سارے اوقات چھپائیں',swipe:'← باقی بسیں دیکھنے کے لیے سائیڈ پر کھینچیں',stopH:'اسٹاپ',note5:'سرکاری صفحے پر ترہڈہ دو بار لکھا ہے۔ یہاں ہر بس کے ترہڈہ پہنچنے کا وقت دکھایا گیا ہے۔',
+direct:l=>`سیدھی بس · ${l}`,pride:(n,m)=>`${n} اسٹاپ · سفر میں تقریباً ${m} منٹ`,pnone:(a,f)=>`آج ${a} سے مزید بس نہیں۔ کل پہلی بس: ${f}`,vmap:'🗺️ نقشے پر دیکھیں',share:'🔗 شیئر کریں',copied:'✅ لنک کاپی ہو گیا',
+chg:c=>`ایک بار بس بدلنی ہوگی (${c} پر)`,chgT:(h,tm)=>`کل وقت تقریباً ${h} · پہنچنے کا وقت ${tm}`,chgS:(n,l,d,a)=>`<b>روٹ ${n}</b> کی بس (${l}) ${d} پر چلے گی، ${a} پر پہنچے گی`,chgH:'بس بدلنے کے لیے تھوڑا وقت زیادہ رکھیں۔',
+pNo:(a,b)=>`${a} سے ${b} کے لیے کوئی بس نہیں ملی۔`,pTwo:'دو الگ اسٹاپ چنیں۔',cdPast:'جا چکی',cdNow:'ابھی'};
 const L={en:E,ur:U};
 const t=(k,...a)=>{const v=L[lang][k]!==undefined?L[lang][k]:E[k];return typeof v==='function'?v(...a):v};
 const human=s=>{if(s<60)return t('lt1');const m=Math.ceil(s/60),h=Math.floor(m/60);return h?t('hm',h,m%60):t('mn',m)};
@@ -104,9 +106,9 @@ const root=document.documentElement;
 function setTheme(th,anim){if(anim){root.classList.add('theming');setTimeout(()=>root.classList.remove('theming'),600)}root.dataset.theme=th;$('#thBtn').textContent=th==='dark'?'☀️':'🌙';store.set('tgb-theme',th)}
 setTheme(store.get('tgb-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
 $('#thBtn').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark',true);
-const FS=[100,112,125];let fi=+store.get('tgb-fs')||0;const setFs=()=>{root.style.setProperty('--fs',FS[fi]+'%');store.set('tgb-fs',fi)};setFs();$('#fsBtn').onclick=()=>{fi=(fi+1)%3;setFs()};
+const FS=[100,112,125];let fi=+store.get('tgb-fs')||0;const setFs=()=>{root.style.setProperty('--fs',FS[fi]+'%');store.set('tgb-fs',fi);$('#fsBtn').textContent=lang==='ur'?t(fi<2?'aBig':'aNorm'):'Aa'};setFs();$('#fsBtn').onclick=()=>{fi=(fi+1)%3;setFs()};
 /* ---------- static i18n ---------- */
-function applyStatic(){root.lang=lang;root.dir=lang==='ur'?'rtl':'ltr';
+function applyStatic(){root.lang=lang;setFs();root.dir=lang==='ur'?'rtl':'ltr';
 $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-ih]').forEach(e=>e.innerHTML=t(e.dataset.ih));$$('[data-iph]').forEach(e=>e.placeholder=t(e.dataset.iph));$$('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));
 document.title=t('title');$('meta[name=description]').content=t('desc');$('#lgBtn').textContent=lang==='ur'?'English':'اردو'}
 function drawH1(){const h=$('#h1'),a=t('h1a'),b=t('h1b');if(reduce){h.innerHTML=`${esc(a)} <span class="g">${esc(b)}</span>`;return}let i=0;const w=s=>s.split(' ').map(x=>`<span class="w" style="--i:${i++}">${esc(x)}</span>`).join(' ');h.classList.remove('split');h.innerHTML=w(a)+' <span class="g">'+w(b)+'</span>';void h.offsetWidth;h.classList.add('split')}
@@ -115,7 +117,7 @@ function updStatus(now){let run=0,nx=null;ALL.forEach(({d})=>{run+=active(d,now)
 setH($('#status'),run?`<i class="gd on"></i>${esc(t('stRun',run))}`:nx?`<i class="gd"></i>${esc(t('stNext',trn(nx.d.stops[0]),tf(nx.t),inH(nx.s-now)))}`:`<i class="gd"></i>${esc(t('stEnd'))}`)}
 const cards=$('#cards');
 function renderCards(rv){cards.innerHTML=D.routes.map((r,i)=>{const a=r.directions[0],b=r.directions[1];return `<button class="lc${rv?' rv':''}" style="--c:${r.color};--d:${i*.12}s" data-l="${i}" aria-label="${esc(t('cardAria',routeName(r)))}">
-<span class="badge">${r.no}</span><h3>${esc(routeName(r))}</h3><div class="facts"><span>${t('facts1',a.stops.length,b.stops.length)}</span><span>${t('facts2',a.trips.length,b.trips.length)}</span><span>${tf(first(a))} – ${tf(last(b))}</span></div><div class="cl" data-r="${i}"></div></button>`}).join('')}
+<span class="badge">${r.no}</span><h3>${esc(routeName(r))}</h3><div class="facts">${lang==='ur'?`<span>${t('cFirst',tf(fmtT(Math.min(...r.directions.map(d=>d.S[0][0])))))}</span><span>${t('cLast',tf(fmtT(Math.max(...r.directions.map(d=>d.S[d.S.length-1][0])))))}</span>`:`<span>${t('facts1',a.stops.length,b.stops.length)}</span><span>${t('facts2',a.trips.length,b.trips.length)}</span><span>${tf(first(a))} – ${tf(last(b))}</span>`}</div><div class="cl" data-r="${i}"></div></button>`}).join('')}
 function updCards(now){$$('.cl').forEach(el=>setH(el,D.routes[+el.dataset.r].directions.map(d=>{const a=active(d,now).length,k=d.S.findIndex(s=>s[0]>now);
 return `<span><i class="gd ${a?'on':''}"></i> <b>${esc(trn(d.from))}</b> · ${a?t('clRun',a):k>-1?t('clNext',inH(d.S[k][0]-now)):t('clEnd')}</span>`}).join('')))}
 const ld=$('#ldots');ld.innerHTML=D.routes.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
@@ -184,8 +186,8 @@ let h=`<div class="meta">${t('ttMeta',d.stops.length,d.trips.length,tf(first(d))
 <div class="chips">${d.trips.map((x,i)=>`<button class="chip" aria-pressed="${i===ct}" data-t="${i}"><small>${t('trip',i+1)}</small><span class="num">${tf(x[0])}</span></button>`).join('')}</div>`;
 if(d.note)h+=`<p class="note">ℹ ${esc(t('note5'))}</p>`;
 h+=`<h4 class="sh">${t('ttStops',ct+1)}</h4><ol class="tl" style="--c:${r.color}">${d.stops.map((s,i)=>`<li><div class="si"><span>${esc(rawS(s))}</span><span class="live next" data-i="${i}"></span></div><span class="t">${tf(d.trips[ct][i])}</span></li>`).join('')}</ol>
-<button class="btn btn-ghost sm" id="fullBtn">${full?t('fullH'):t('full')}</button>`;
-if(full)h+=`<p class="meta swipe" style="margin-top:10px">${t('swipe')}</p><div class="scroller"><table class="mx"><thead><tr><th>${t('stopH')}</th>${d.trips.map((_,i)=>`<th>${t('trip',i+1)}</th>`).join('')}</tr></thead><tbody>${d.stops.map((s,i)=>`<tr><th scope="row">${esc(rawS(s))}</th>${d.trips.map(x=>`<td>${tf(x[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+${lang==='ur'?'':`<button class="btn btn-ghost sm" id="fullBtn">${full?t('fullH'):t('full')}</button>`}`;
+if(full&&lang!=='ur')h+=`<p class="meta swipe" style="margin-top:10px">${t('swipe')}</p><div class="scroller"><table class="mx"><thead><tr><th>${t('stopH')}</th>${d.trips.map((_,i)=>`<th>${t('trip',i+1)}</th>`).join('')}</tr></thead><tbody>${d.stops.map((s,i)=>`<tr><th scope="row">${esc(rawS(s))}</th>${d.trips.map(x=>`<td>${tf(x[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 $('#ptt').innerHTML=h}
 function centerChip(){const ch=$('#ptt .chips'),c=ch&&ch.querySelector('[aria-pressed=true]');if(c)ch.scrollLeft=c.offsetLeft-ch.clientWidth/2+c.clientWidth/2}
 $('#ptt').onclick=e=>{const c=e.target.closest('[data-t]');if(c){ct=+c.dataset.t;drawTT();centerChip();tick()}if(e.target.closest('#fullBtn')){full=!full;drawTT();tick()}};
@@ -204,11 +206,11 @@ let lastPlan=null;
 function plan(a,b,quiet){const res=$('#result'),now=nowS(),out=[];lastPlan=[a,b];
 if(!a||!b||a===b){setH(res,`<div class="rc"><p class="hint">${t('pTwo')}</p></div>`);return}
 ALL.forEach(({r,d})=>{const s=d.stops.map(cn),i=s.indexOf(a),j=s.indexOf(b);if(i>-1&&j>i){const up=upcoming(d,i,now),ride=Math.round((d.S[0][j]-d.S[0][i])/60);
-out.push(`<div class="rc" style="--c:${r.color}"><div class="rh"><span class="badge">${r.no}</span><div><b>${esc(t('direct',dirLabel(d)))}</b><small>${t('pride',j-i,ride)}</small></div></div>${up.length?depRow(up):`<p class="hint">${esc(t('pnone',trn(a),tf(d.trips[0][i])))}</p>`}<div class="ra"><button class="btn btn-ghost sm" data-map="${D.routes.indexOf(r)},${r.directions.indexOf(d)}">${t('vmap')}</button><button class="btn btn-ghost sm" data-share>${t('share')}</button></div></div>`)}});
+out.push(`<div class="rc" style="--c:${r.color}"><div class="rh"><span class="badge">${r.no}</span><div><b>${esc(t('direct',dirLabel(d)))}</b><small>${t('pride',j-i,ride)}</small></div></div>${up.length?depRow(up):`<p class="hint">${esc(t('pnone',trn(a),tf(d.trips[0][i])))}</p>`}${lang==='ur'?'':`<div class="ra"><button class="btn btn-ghost sm" data-map="${D.routes.indexOf(r)},${r.directions.indexOf(d)}">${t('vmap')}</button><button class="btn btn-ghost sm" data-share>${t('share')}</button></div>`}</div>`)}});
 if(!out.length){const opts=[];ALL.forEach(A=>ALL.forEach(B=>{if(A.d===B.d)return;const sA=A.d.stops.map(cn),sB=B.d.stops.map(cn),i=sA.indexOf(a),j=sB.indexOf(b);if(i<0||j<0)return;
 sA.forEach((c,ic)=>{const m=sB.indexOf(c);if(ic<=i||m<0||m>=j)return;const ka=A.d.S.findIndex(s=>s[i]>=now);if(ka<0)return;const arr=A.d.S[ka][ic],kb=B.d.S.findIndex(s=>s[m]>=arr+60);if(kb<0)return;opts.push({A,B,c,i,ic,m,j,ka,kb,end:B.d.S[kb][j],dep:A.d.S[ka][i]})})}));
 const seen=new Set();opts.sort((x,y)=>x.end-y.end).filter(o=>{const k=o.A.d.label+o.B.d.label+o.c;if(seen.has(k))return false;seen.add(k);return true}).slice(0,2).forEach(o=>{const tA=o.A.d.trips[o.ka],tB=o.B.d.trips[o.kb];
-out.push(`<div class="rc" style="--c:#B7791F"><div class="rh"><span class="badge">⇄</span><div><b>${esc(t('chg',trn(o.c)))}</b><small>${t('chgT',human(o.end-o.dep),fmtS(o.end))}</small></div></div><div class="tn"><span>1️⃣ ${t('chgS',o.A.r.no,esc(dirLabel(o.A.d)),tf(tA[o.i]),tf(tA[o.ic]))}</span><span>2️⃣ ${t('chgS',o.B.r.no,esc(dirLabel(o.B.d)),tf(tB[o.m]),tf(tB[o.j]))}</span></div><p class="hint" style="margin-top:8px">${t('chgH')}</p><div class="ra"><button class="btn btn-ghost sm" data-share>${t('share')}</button></div></div>`)})}
+out.push(`<div class="rc" style="--c:#B7791F"><div class="rh"><span class="badge">⇄</span><div><b>${esc(t('chg',trn(o.c)))}</b><small>${t('chgT',human(o.end-o.dep),fmtS(o.end))}</small></div></div><div class="tn"><span>1️⃣ ${t('chgS',o.A.r.no,esc(dirLabel(o.A.d)),tf(tA[o.i]),tf(tA[o.ic]))}</span><span>2️⃣ ${t('chgS',o.B.r.no,esc(dirLabel(o.B.d)),tf(tB[o.m]),tf(tB[o.j]))}</span></div><p class="hint" style="margin-top:8px">${t('chgH')}</p>${lang==='ur'?'':`<div class="ra"><button class="btn btn-ghost sm" data-share>${t('share')}</button></div>`}</div>`)})}
 setH(res,out.length?out.join(''):`<div class="rc"><p class="hint">${esc(t('pNo',trn(a),trn(b)))}</p></div>`);
 if(!quiet)res.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});hl={a,b};if(!quiet&&out.length)saveRecent(a,b)}
 $('#fGo').onclick=()=>plan($('#fFrom').value,$('#fTo').value);
@@ -216,7 +218,7 @@ $('#result').addEventListener('click',e=>{const m=e.target.closest('[data-map]')
 const sh=e.target.closest('[data-share]');if(sh){const u=location.origin+location.pathname+'?from='+encodeURIComponent($('#fFrom').value)+'&to='+encodeURIComponent($('#fTo').value)+'&lang='+lang;
 if(navigator.share)navigator.share({title:t('fCopy'),url:u}).catch(()=>{});else if(navigator.clipboard){navigator.clipboard.writeText(u).then(()=>{const o=sh.textContent;sh.textContent=t('copied');setTimeout(()=>sh.textContent=t('share'),1800)}).catch(()=>{})}}});
 const rec=()=>{try{return JSON.parse(store.get('tgb-recent')||'[]').filter(x=>names.includes(x[0])&&names.includes(x[1]))}catch(e){return[]}};
-function drawRecent(){const r=rec();setH($('#recent'),r.length?`<span class="rl2">${t('recent')}</span>`+r.map((x,i)=>`<button data-r="${i}">${esc(trn(x[0]))} ${lang==='ur'?'←':'→'} ${esc(trn(x[1]))}</button>`).join(''):'')}
+function drawRecent(){if(lang==='ur'){setH($('#recent'),'');return}const r=rec();setH($('#recent'),r.length?`<span class="rl2">${t('recent')}</span>`+r.map((x,i)=>`<button data-r="${i}">${esc(trn(x[0]))} ${lang==='ur'?'←':'→'} ${esc(trn(x[1]))}</button>`).join(''):'')}
 function saveRecent(a,b){const r=rec().filter(x=>!(x[0]===a&&x[1]===b));r.unshift([a,b]);store.set('tgb-recent',JSON.stringify(r.slice(0,3)));drawRecent()}
 $('#recent').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const x=rec()[+b.dataset.r];$('#fFrom').value=x[0];$('#fTo').value=x[1];plan(x[0],x[1])});
 /* ---------- feedback ---------- */
@@ -233,17 +235,24 @@ $('#fbFill').style.width=p+'%';$('#fbBus').style.setProperty('--p',p/100);$('#fb
 const fbBody=()=>{const m=$('#fbMsg').value.trim(),n=$('#fbName').value.trim(),em=$('#fbEmail').value.trim();return `${m}\n\n— Rating: ${rating||'-'}/5\n— Liked: ${[...tagSel].map(k=>E[k]).join(', ')||'-'}\n— Name: ${n||'-'}\n— Email: ${em||'-'}\n— Language: ${lang}`};
 function fbMail(){$('#fbMail').href=`mailto:${FB_TO}?subject=${encodeURIComponent('Talagang Green Bus website feedback')}&body=${encodeURIComponent(fbBody())}`}
 ['fbMsg','fbName','fbEmail'].forEach(id=>$('#'+id).addEventListener('input',fbProg));
-const fbErr=k=>{$('#fbErr').textContent=k?t(k):''};
+const fbErr=(k,why)=>{const el=$('#fbErr');el.textContent=k?t(k):'';if(why){const s=document.createElement('small');s.className='why';s.textContent=why;el.appendChild(s);console.warn('[feedback] send failed:',why)}};
+/* Optional: paste a free Web3Forms access key between the quotes (get one at web3forms.com). Leave empty to use FormSubmit only. */
+const FB_W3F_KEY='102b25ab-6e67-4e47-97cc-c66580c09546';
+async function postJSON(url,body){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000);try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body),signal:ac.signal});let j={};try{j=await r.json()}catch(_){}return{ok:r.ok,j}}finally{clearTimeout(to)}}
+async function sendFeedback(p){const tries=[];
+if(FB_W3F_KEY)tries.push(async()=>{const b=Object.assign({access_key:FB_W3F_KEY,subject:'Talagang Green Bus website feedback',from_name:'Talagang Green Bus website',botcheck:''},p);const{ok,j}=await postJSON('https://api.web3forms.com/submit',b);return ok&&j.success===true?{ok:true}:{ok:false,why:'Web3Forms: '+(j.message||'not accepted')}});
+tries.push(async()=>{const b=Object.assign({_subject:'Talagang Green Bus website feedback',_template:'table',_captcha:'false'},p);const{ok,j}=await postJSON('https://formsubmit.co/ajax/'+FB_TO,b);return ok&&String(j.success)!=='false'&&j.success!==false?{ok:true}:{ok:false,why:'FormSubmit: '+(j.message||'not accepted')}});
+let why='';for(const f of tries){try{const r=await f();if(r.ok)return{ok:true};why=why?why+' | '+r.why:r.why}catch(e){why=(why?why+' | ':'')+(e&&e.name==='AbortError'?'timed out':'could not reach the service (offline or blocked)')}}
+if(location.protocol==='file:')why='Open the live website (https://…), not the file on your computer. '+why;return{ok:false,why}}
 $('#fbForm').addEventListener('submit',async e=>{e.preventDefault();if(sendBusy)return;const msg=$('#fbMsg').value.trim(),em=$('#fbEmail').value.trim();fbErr('');
 if(msg.length<3){fbErr('e1');$('#fbMsg').focus();return}if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){fbErr('e2');$('#fbEmail').focus();return}
 if($('#fbHoney').value){fbDone();return}
 const last=+store.get('tgb-fbt')||0;if(Date.now()-last<60000){fbErr('e4');return}
-sendBusy=true;const btn=$('#fbSend');btn.disabled=true;btn.dataset.l=btn.textContent;btn.textContent=t('sending');$('#fbForm').classList.add('sending');
-const payload={name:$('#fbName').value.trim()||'(not given)',message:msg,rating:rating?rating+'/5':'(not rated)',liked:[...tagSel].map(k=>E[k]).join(', ')||'-',language:lang==='ur'?'Urdu':'English',_subject:'Talagang Green Bus website feedback',_template:'table',_captcha:'false'};if(em)payload.email=em;
-const ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000);
-try{const r=await fetch('https://formsubmit.co/ajax/'+FB_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:ac.signal});const j=await r.json().catch(()=>({}));
-if(r.ok&&String(j.success)!=='false'){store.set('tgb-fbt',Date.now());fbDone()}else throw 0}catch(_){fbErr('e3');$('#fbMail').classList.add('hot')}
-clearTimeout(to);sendBusy=false;btn.disabled=false;btn.textContent=t('fbSendT');$('#fbForm').classList.remove('sending')});
+sendBusy=true;const btn=$('#fbSend');btn.disabled=true;btn.textContent=t('sending');$('#fbForm').classList.add('sending');
+const p={name:$('#fbName').value.trim()||'(not given)',message:msg,rating:rating?rating+'/5':'(not rated)',liked:[...tagSel].map(k=>E[k]).join(', ')||'-',language:lang==='ur'?'Urdu':'English'};if(em)p.email=em;
+const res=await sendFeedback(p);
+if(res.ok){store.set('tgb-fbt',Date.now());fbDone()}else{fbErr('e3',res.why);$('#fbMail').classList.add('hot')}
+sendBusy=false;btn.disabled=false;btn.textContent=t('fbSendT');$('#fbForm').classList.remove('sending')});
 function fbDone(){const dn=$('#fbDone');dn.hidden=false;dn.classList.remove('go');void dn.offsetWidth;dn.classList.add('go');
 if(!reduce){$('#cfs').innerHTML=Array.from({length:18},(_,i)=>`<i style="--dx:${(Math.random()*2-1)*180}px;--dy:${-60-Math.random()*160}px;--r:${Math.random()*540}deg;--dl:${.9+Math.random()*.4}s"></i>`).join('')}}
 $('#fbAgain').onclick=()=>{$('#fbDone').hidden=true;$('#fbMsg').value='';$('#fbName').value='';$('#fbEmail').value='';rating=0;tagSel.clear();drawFbCtl();fbProg();fbErr('')};
@@ -278,9 +287,10 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 let wasMode=null;addEventListener('resize',()=>{onScroll();const cw=$('#mapbox').clientWidth;if(tab==='map'&&cw>0){const m=modeOf(cw);if(wasMode!==null&&m!==wasMode){drawMap();tick()}wasMode=m}moveInd(((links.find(l=>l.classList.contains('on'))||{}).hash||'').slice(1))});
 addEventListener('scroll',onScroll,{passive:true});
 /* ---------- language switch with transition ---------- */
-let fontLink=null;function loadUrFont(){if(!fontLink){fontLink=document.createElement('link');fontLink.rel='stylesheet';fontLink.href='https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap';document.head.appendChild(fontLink)}
-return Promise.race([document.fonts?document.fonts.load('16px "Noto Nastaliq Urdu"','تلہ گنگ').catch(()=>0):Promise.resolve(),new Promise(r=>setTimeout(r,1800))])}
-function renderAll(){applyStatic();drawH1();fillSel();drawRecent();renderCards(false);drawFbCtl();fbProg();msgNow='';$('#gframe').innerHTML='';const sg=$('#gbox');if(view==='g')$('#vseg [data-v=diag]').click();
+let fontLink=null;function loadUrFont(){if(!fontLink){fontLink=document.createElement('link');fontLink.rel='stylesheet';fontLink.href='https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap';document.head.appendChild(fontLink)}
+const ld=f=>document.fonts?document.fonts.load(`16px "${f}"`,'تلہ گنگ').catch(()=>0):Promise.resolve();
+return Promise.race([Promise.all([ld('Noto Naskh Arabic'),ld('Noto Nastaliq Urdu')]),new Promise(r=>setTimeout(r,1800))])}
+function renderAll(){if(lang==='ur')tab='tt';applyStatic();drawH1();fillSel();drawRecent();renderCards(false);drawFbCtl();fbProg();msgNow='';$('#gframe').innerHTML='';const sg=$('#gbox');if(view==='g')$('#vseg [data-v=diag]').click();
 sel=sel;drawX();if(lastPlan&&$('#result').innerHTML)plan(lastPlan[0],lastPlan[1],true);bus();moveInd(((links.find(l=>l.classList.contains('on'))||{}).hash||'#plan').slice(1))}
 async function setLang(l,anim){if(l===lang&&!anim)return;const urdu=l==='ur';if(urdu)await Promise.resolve();
 if(!anim||reduce){lang=l;store.set('tgb-lang',l);if(urdu)loadUrFont();renderAll();return}
@@ -294,6 +304,7 @@ if(lang==='ur')loadUrFont();
 applyStatic();drawH1();fillSel();drawRecent();renderCards(true);drawFbCtl();fbProg();
 (()=>{const a=qp.get('from'),b=qp.get('to');if(a&&b&&names.includes(a)&&names.includes(b)){$('#fFrom').value=a;$('#fTo').value=b;plan(a,b,true)}})();
 $$('.rv').forEach(el=>io.observe(el));
+if(lang==='ur')tab='tt';
 drawX();wasMode=modeOf($('#mapbox').clientWidth);setInterval(()=>{if(!document.hidden)tick()},1000);onScroll();
 addEventListener('load',()=>setTimeout(()=>{const l=$('#loader');l.classList.add('hide');setTimeout(()=>l.remove(),700)},reduce?0:(narrow()?250:600)));
 })();
