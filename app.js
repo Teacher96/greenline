@@ -41,7 +41,7 @@ f1t:'Cleaner air',f1d:'No tailpipe emissions on the road.',f2t:'Sustainable',f2d
 kFaq:'Good to know',hFaq:'Quick answers',q1:'Where does the information come from?',a1:'Route names, stops and timings come from the official Punjab e-Transit route planner. This site adds no data of its own.',
 q2:'Is this live bus tracking?',a2:'No. Countdowns and bus positions are calculated from the published timetable and Pakistan time. A delayed bus will not show as delayed.',
 q3:'Do buses run both ways?',a3:'Yes. Each of the three routes has an outward and a return direction.',q4:'Why is there no pin for each stop on Google Maps?',a4:'The official route data lists stop names and times but not coordinates, so stops are shown in the route diagram instead.',
-kFb:'Your voice matters',hFb:'How was your experience?',sFb:'Tell us what you think of this website. Your feedback helps us make it better for everyone in Talagang.',fbRate:'Your rating',fbLike:'What did you like?',fbMsg:'Your message',fbMsgPh:'What did you like? What can we improve?',fbName:'Name (optional)',fbEmail:'Email (optional — so we can reply)',fbSendT:'Send feedback',fbMailAlt:'Prefer your email app? Send from there',fbPriv:'Your feedback is sent privately to the website owner.',fbDoneT:'Thank you!',fbDoneD:'Your feedback has been sent. Have a green journey! 🌿',fbAgain:'Send another',
+kFb:'Your voice matters',hFb:'How was your experience?',sFb:'Tell us what you think of this website. Your feedback helps us make it better for everyone in Talagang.',fbRate:'Rate us — tap a bus',fbTap:'Tap a bus below: 1 bus = poor, 5 buses = excellent',e5:'Please tap a bus first to give your rating.',fbLike:'What did you like?',fbMsg:'Your message',fbMsgPh:'What did you like? What can we improve?',fbName:'Name (optional)',fbEmail:'Email (optional — so we can reply)',fbSendT:'Send feedback',fbMailAlt:'Prefer your email app? Send from there',fbPriv:'Your feedback is sent privately to the website owner.',fbDoneT:'Thank you!',fbDoneD:'Your feedback has been sent. Have a green journey! 🌿',fbAgain:'Send another',
 rl1:'Poor',rl2:'Okay',rl3:'Good',rl4:'Very good',rl5:'Excellent',tg1:'Easy to use',tg2:'Accurate timings',tg3:'Looks great',tg4:'Map & routes',tg5:'Urdu language',tg6:'Needs improvement',
 fp0:'Waiting at the stop',fp1:'Departed',fp2:'On the way',fp3:'Almost there',fp4:'Ready to send!',e1:'Please write a short message.',e2:'Please enter a valid email or leave it empty.',e3:'Could not send right now. Please try again, or use your email app.',e4:'Please wait a minute before sending again.',sending:'Sending…',
 fDesc:'An independent public information website for the electric Green Bus service in Talagang. Not an official government website.',fContact:'Contact',fSrc:'Official Punjab e-Transit route planner ↗',fCopy:'Talagang Green Bus',fCredit:'Designed & Developed by <b>Mati</b>',
@@ -73,13 +73,13 @@ f1t:'صاف ہوا',f1d:'دھواں نہیں۔',f2t:'ماحول دوست',f2d:'�
 kFaq:'کچھ باتیں',hFaq:'آپ کے سوالوں کے جواب',q1:'یہ معلومات کہاں سے لی گئی ہیں؟',a1:'یہ سب معلومات پنجاب کی سرکاری ای ٹرانزٹ ویب سائٹ سے لی گئی ہیں۔ ہم نے اپنی طرف سے کچھ شامل نہیں کیا۔',
 q2:'کیا یہ بس کی اصل جگہ دکھاتی ہے؟',a2:'نہیں۔ بس کا باقی وقت مقررہ اوقات کے حساب سے بتایا جاتا ہے۔ اگر بس دیر سے چلے تو یہاں پتا نہیں چلے گا۔',
 q3:'کیا بس واپس بھی آتی ہے؟',a3:'جی ہاں۔ ہر روٹ پر بس جاتی بھی ہے اور واپس بھی آتی ہے۔',q4:'گوگل نقشے پر ہر اسٹاپ کیوں نہیں؟',a4:'سرکاری معلومات میں اسٹاپ کی جگہ شامل نہیں، اس لیے اسٹاپ راستے کے نقشے میں دکھائے گئے ہیں۔',
-kFb:'آپ کی رائے',hFb:'ویب سائٹ کیسی لگی؟',sFb:'ہمیں بتائیں کہ یہ ویب سائٹ آپ کو کیسی لگی۔ آپ کی رائے سے ہم اسے اور بہتر بنائیں گے۔',fbRate:'اپنی پسند بتائیں',fbLike:'کیا پسند آیا؟',fbMsg:'اپنی بات لکھیں',fbMsgPh:'یہاں لکھیں…',fbName:'نام (چاہیں تو)',fbEmail:'ای میل (چاہیں تو)',fbSendT:'رائے بھیجیں',fbMailAlt:'ای میل ایپ سے بھیجیں',fbPriv:'آپ کی رائے صرف ہمیں ملتی ہے۔',fbDoneT:'شکریہ!',fbDoneD:'آپ کی رائے ہمیں مل گئی ہے۔ اللہ آپ کا سفر آسان کرے! 🌿',fbAgain:'ایک اور رائے لکھیں',
+kFb:'آپ کی رائے',hFb:'ویب سائٹ کیسی لگی؟',sFb:'ہمیں بتائیں کہ یہ ویب سائٹ آپ کو کیسی لگی۔ آپ کی رائے سے ہم اسے اور بہتر بنائیں گے۔',fbRate:'ہمیں ریٹنگ دیں — بس پر ٹیپ کریں',fbTap:'نیچے بس پر ٹیپ کریں: 1 بس = کم، 5 بسیں = بہت اچھا',e5:'پہلے کسی بس پر ٹیپ کر کے ریٹنگ دیں۔',fbLike:'کیا پسند آیا؟',fbMsg:'اپنی بات لکھیں',fbMsgPh:'یہاں لکھیں…',fbName:'نام (چاہیں تو)',fbEmail:'ای میل (چاہیں تو)',fbSendT:'رائے بھیجیں',fbMailAlt:'ای میل ایپ سے بھیجیں',fbPriv:'آپ کی رائے صرف ہمیں ملتی ہے۔',fbDoneT:'شکریہ!',fbDoneD:'آپ کی رائے ہمیں مل گئی ہے۔ اللہ آپ کا سفر آسان کرے! 🌿',fbAgain:'ایک اور رائے لکھیں',
 rl1:'بہت برا',rl2:'ٹھیک ٹھاک',rl3:'اچھا',rl4:'بہت اچھا',rl5:'بہت ہی اچھا',tg1:'استعمال میں آسان',tg2:'ٹھیک اوقات',tg3:'خوبصورت',tg4:'نقشہ اور روٹ',tg5:'اردو زبان',tg6:'بہتری چاہیے',
 fp0:'شروع کریں',fp1:'چل پڑے',fp2:'راستے میں',fp3:'بس پہنچنے والے ہیں',fp4:'اب بھیج دیں!',e1:'پہلے اپنی بات لکھیں۔',e2:'ای میل ٹھیک نہیں ہے۔',e3:'ابھی رائے نہیں جا سکی۔ دوبارہ کوشش کریں یا ای میل ایپ سے بھیجیں۔',e4:'ایک منٹ بعد دوبارہ کوشش کریں۔',sending:'بھیج رہے ہیں…',
 fDesc:'تلہ گنگ کی بجلی والی گرین بس کے روٹ، اسٹاپ اور اوقات کی ایک عوامی معلوماتی ویب سائٹ۔ یہ سرکاری ویب سائٹ نہیں ہے۔',fContact:'رابطہ',fSrc:'سرکاری ویب سائٹ دیکھیں ↗',fCopy:'تلہ گنگ گرین بس',fCredit:'ڈیزائن اور ڈیولپمنٹ: <b>Mati</b>',
 title:'تلہ گنگ گرین بس | بجلی والی بسوں کے روٹ، اسٹاپ اور اوقات',desc:'تلہ گنگ گرین بس: اپنا سفر دیکھیں۔ ناکہ کہوٹ سے بائی پاس چوک، تلہ گنگ سے ملتان خورد اور تلہ گنگ سے ترہڈہ کے روٹ، اسٹاپ اور اوقات۔',
 lt1:'ایک منٹ سے کم',mn:m=>`${m} منٹ`,hm:(h,r)=>r?`${h} گھنٹے ${r} منٹ`:`${h} گھنٹے`,inH:s=>s<60?'ایک منٹ سے بھی کم میں':human(s)+' میں',agoH:s=>s<60?'ابھی':Math.floor(s/60)+' منٹ پہلے',
-stRun:n=>n>1?`اس وقت ${n} بسیں چل رہی ہیں`:'اس وقت 1 بس چل رہی ہے',stNext:(a,tm,w)=>`اگلی بس ${a} سے ${tm} پر چلے گی (${w})`,stEnd:'آج کی بسیں ختم ہو چکی ہیں',
+stRun:n=>n>1?`اس وقت ${n} بسیں چل رہی ہیں`:'اس وقت 1 بس چل رہی ہے',stNext:(a,tm,w)=>`اگلی بس: ${a} سے ${tm} (${w})`,stEnd:'آج کی بسیں ختم ہو چکی ہیں',
 facts1:(a,b)=>`${a} اسٹاپ`,facts2:(a,b)=>`${a} بسیں`,cardAria:n=>`${n} کے اوقات اور نقشہ کھولیں`,
 clRun:n=>n>1?`${n} بسیں چل رہی ہیں`:'1 بس چل رہی ہے',clNext:w=>`اگلی بس ${w}`,clEnd:'آج کی بسیں ختم',
 sDone:f=>`آج کی آخری بس جا چکی۔ کل پہلی بس ${f}`,sDep:'ابھی چل رہی ہے',sArr:'ابھی پہنچ رہی ہے',sNear:(w,p)=>`بس آ رہی ہے · ${w} پہنچے گی${p}`,sNextD:(w,tm,p)=>`اگلی بس ${w} چلے گی · ${tm}${p}`,sNextA:(w,tm,p)=>`اگلی بس ${w} پہنچے گی · ${tm}${p}`,sPrev:a=>` · پچھلی بس ${a} گئی`,
@@ -224,19 +224,21 @@ $('#recent').addEventListener('click',e=>{const b=e.target.closest('[data-r]');i
 /* ---------- feedback ---------- */
 const FB_TO='rehman.rehman373@gmail.com';let rating=0,tagSel=new Set(),sendBusy=false;
 const TAGS=['tg1','tg2','tg3','tg4','tg5','tg6'];
-function drawFbCtl(){$('#rate').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${rating===i}" data-v="${i}" aria-label="${i} — ${esc(t('rl'+i))}" class="${i<=rating?'on':''}"><svg viewBox="0 0 320 130"><use href="#busSym"/></svg></button>`).join('');
-$('#rateL').textContent=rating?t('rl'+rating):'';$('#tags').innerHTML=TAGS.map(k=>`<button type="button" class="tag" aria-pressed="${tagSel.has(k)}" data-k="${k}">${esc(t(k))}</button>`).join('')}
+const FACES=['😞','😐','🙂','😊','🤩'];
+function drawFbCtl(){$('#rate').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${rating===i}" data-v="${i}" aria-label="${i} — ${esc(t('rl'+i))}" class="${i<=rating?'on':''}" style="--i:${i-1}"><svg viewBox="0 0 320 130"><use href="#busSym"/></svg></button>`).join('');
+$('#rate').classList.toggle('rated',!!rating);$('#rateBox').classList.toggle('done',!!rating);
+$('#rateL').textContent=rating?FACES[rating-1]+'  '+t('rl'+rating):''}
 $('#rate').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;rating=+b.dataset.v;drawFbCtl();fbProg();const bs=$$('#rate button');bs.forEach((x,i)=>{x.style.animationDelay=(i*60)+'ms'});$('#rate').classList.remove('pop');void $('#rate').offsetWidth;$('#rate').classList.add('pop')});
 $('#rate').addEventListener('pointerover',e=>{const b=e.target.closest('[data-v]');if(!b||e.pointerType==='touch')return;$$('#rate button').forEach((x,i)=>x.classList.toggle('pre',i<+b.dataset.v))});
 $('#rate').addEventListener('pointerleave',()=>$$('#rate button').forEach(x=>x.classList.remove('pre')));
-$('#tags').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;tagSel.has(k)?tagSel.delete(k):tagSel.add(k);b.setAttribute('aria-pressed',tagSel.has(k));fbProg()});
-function fbProg(){let p=0;if(rating)p+=30;if(tagSel.size)p+=10;p+=Math.min(40,$('#fbMsg').value.trim().length*2);if($('#fbName').value.trim())p+=10;if($('#fbEmail').value.trim())p+=10;p=Math.min(100,p);
+function fbProg(){const len=$('#fbMsg').value.trim().length;let p=(rating?40:0)+Math.min(40,len*4)+($('#fbName').value.trim()?10:0)+($('#fbEmail').value.trim()?10:0);if(rating&&len>=10)p=100;p=Math.min(100,p);
 $('#fbFill').style.width=p+'%';$('#fbBus').style.setProperty('--p',p/100);$('#fbStat').textContent=t(p<10?'fp0':p<40?'fp1':p<75?'fp2':p<100?'fp3':'fp4');$('#fbCnt').textContent=$('#fbMsg').value.length+' / 800';fbMail()}
-const fbBody=()=>{const m=$('#fbMsg').value.trim(),n=$('#fbName').value.trim(),em=$('#fbEmail').value.trim();return `${m}\n\n— Rating: ${rating||'-'}/5\n— Liked: ${[...tagSel].map(k=>E[k]).join(', ')||'-'}\n— Name: ${n||'-'}\n— Email: ${em||'-'}\n— Language: ${lang}`};
+const fbBody=()=>{const m=$('#fbMsg').value.trim(),n=$('#fbName').value.trim(),em=$('#fbEmail').value.trim();return `${m}\n\n— Rating: ${rating||'-'}/5\n— Name: ${n||'-'}\n— Email: ${em||'-'}\n— Language: ${lang}`};
 function fbMail(){$('#fbMail').href=`mailto:${FB_TO}?subject=${encodeURIComponent('Talagang Green Bus website feedback')}&body=${encodeURIComponent(fbBody())}`}
 ['fbMsg','fbName','fbEmail'].forEach(id=>$('#'+id).addEventListener('input',fbProg));
 const fbErr=(k,why)=>{const el=$('#fbErr');el.textContent=k?t(k):'';if(why){const s=document.createElement('small');s.className='why';s.textContent=why;el.appendChild(s);console.warn('[feedback] send failed:',why)}};
 /* Optional: paste a free Web3Forms access key between the quotes (get one at web3forms.com). Leave empty to use FormSubmit only. */
+const FB_RATING_REQUIRED=true; /* set to false to make the rating optional */
 const FB_W3F_KEY='102b25ab-6e67-4e47-97cc-c66580c09546';
 async function postJSON(url,body){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000);try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body),signal:ac.signal});let j={};try{j=await r.json()}catch(_){}return{ok:r.ok,j}}finally{clearTimeout(to)}}
 async function sendFeedback(p){const tries=[];
@@ -245,11 +247,12 @@ tries.push(async()=>{const b=Object.assign({_subject:'Talagang Green Bus website
 let why='';for(const f of tries){try{const r=await f();if(r.ok)return{ok:true};why=why?why+' | '+r.why:r.why}catch(e){why=(why?why+' | ':'')+(e&&e.name==='AbortError'?'timed out':'could not reach the service (offline or blocked)')}}
 if(location.protocol==='file:')why='Open the live website (https://…), not the file on your computer. '+why;return{ok:false,why}}
 $('#fbForm').addEventListener('submit',async e=>{e.preventDefault();if(sendBusy)return;const msg=$('#fbMsg').value.trim(),em=$('#fbEmail').value.trim();fbErr('');
+if(FB_RATING_REQUIRED&&!rating){fbErr('e5');const rb=$('#rateBox');rb.classList.remove('shake');void rb.offsetWidth;rb.classList.add('shake');rb.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}
 if(msg.length<3){fbErr('e1');$('#fbMsg').focus();return}if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){fbErr('e2');$('#fbEmail').focus();return}
 if($('#fbHoney').value){fbDone();return}
 const last=+store.get('tgb-fbt')||0;if(Date.now()-last<60000){fbErr('e4');return}
 sendBusy=true;const btn=$('#fbSend');btn.disabled=true;btn.textContent=t('sending');$('#fbForm').classList.add('sending');
-const p={name:$('#fbName').value.trim()||'(not given)',message:msg,rating:rating?rating+'/5':'(not rated)',liked:[...tagSel].map(k=>E[k]).join(', ')||'-',language:lang==='ur'?'Urdu':'English'};if(em)p.email=em;
+const p={name:$('#fbName').value.trim()||'(not given)',message:msg,rating:rating?rating+'/5':'(not rated)',language:lang==='ur'?'Urdu':'English'};if(em)p.email=em;
 const res=await sendFeedback(p);
 if(res.ok){store.set('tgb-fbt',Date.now());fbDone()}else{fbErr('e3',res.why);$('#fbMail').classList.add('hot')}
 sendBusy=false;btn.disabled=false;btn.textContent=t('fbSendT');$('#fbForm').classList.remove('sending')});
