@@ -89,8 +89,8 @@
     <div class="fbscene" aria-hidden="true"><div class="fbroad"><div class="fbstops"><i></i><i></i><i></i><i></i><i></i></div><div class="fbtrack"><div class="fbfill" id="fbFill"></div></div><svg class="bus fbbus" id="fbBus" viewBox="0 0 320 130"><use href="#busSym"/></svg></div><p class="fbstat" id="fbStat"></p></div>
   </div>
   <form class="fbcard rv" id="fbForm" novalidate>
-    <div class="fbblk"><span class="fbl" data-i="fbRate">Your rating</span><div class="rate" id="rate" role="radiogroup"></div><p class="ratel" id="rateL"></p></div>
-    <div class="fbblk xur"><span class="fbl" data-i="fbLike">What did you like?</span><div class="tags" id="tags"></div></div>
+    <div class="fbblk ratebox" id="rateBox"><div class="ratehead"><span class="stepn" aria-hidden="true">★</span><div><span class="fbl" data-i="fbRate">Rate us</span><p class="ratehint" data-i="fbTap"></p></div></div><div class="ratewrap"><div class="rate" id="rate" role="radiogroup" data-ia="fbRate" aria-label="Rating"></div><span class="finger" aria-hidden="true">👆</span></div><div class="ratescale" aria-hidden="true"><span data-i="rl1"></span><span data-i="rl5"></span></div><p class="ratel" id="rateL" aria-live="polite"></p></div>
+    
     <div class="fbblk"><label class="fbl" for="fbMsg" data-i="fbMsg">Your message</label><textarea id="fbMsg" rows="4" maxlength="800" data-iph="fbMsgPh"></textarea><small class="cnt" id="fbCnt">0 / 800</small></div>
     <div class="fbrow"><label><span class="fbl" data-i="fbName">Name (optional)</span><input id="fbName" type="text" maxlength="80" autocomplete="name"></label><label class="xur"><span class="fbl" data-i="fbEmail">Email</span><input id="fbEmail" type="email" maxlength="120" autocomplete="email" inputmode="email" dir="ltr"></label></div>
     <input type="text" id="fbHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none">
