@@ -1,0 +1,66 @@
+name: Update bus timings
+
+# Robot that refreshes the timings on greenbustalagang.online from the
+# official Punjab e-Transit API (the same data feed the official website
+# itself uses). It only ever changes the data block in data.js and the
+# identical embedded copy in index.html -- the website's design and
+# interface are never touched.
+#
+# If the official service is down or its data format changes, the robot
+# fails WITHOUT changing anything, so the website keeps its last good
+# timings. The failed run (and the raw API responses it saved) can be
+# inspected in the Actions tab.
+
+on:
+  schedule:
+    # Every 4 hours (UTC) = 05:15, 09:15, 13:15, 17:15, 21:15, 01:15 PKT.
+    # Timings usually change once a day; this catches the change quickly.
+    - cron: "15 1,5,9,13,17,21 * * *"
+  workflow_dispatch: {}   # allows a manual run from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-timings
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run parser tests
+        run: python3 tools/test_parser.py
+
+      - name: Fetch official timings and update data files
+        env:
+          API_DEBUG_DIR: api_debug
+        run: python3 tools/update_timings.py
+
+      - name: Save raw API responses (for inspection)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-responses
+          path: api_debug/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Commit and publish if timings changed
+        run: |
+          if git diff --quiet -- data.js index.html; then
+            echo "No changes -- site already up to date."
+          else
+            git config user.name "timings-robot"
+            git config user.email "actions@github.com"
+            git add data.js index.html
+            git commit -m "Update bus timings from official e-Transit data"
+            git push
+            echo "Updated timings published."
+          fi
