@@ -10,6 +10,13 @@ name: Update bus timings
 # fails WITHOUT changing anything, so the website keeps its last good
 # timings. The failed run (and the raw API responses it saved) can be
 # inspected in the Actions tab.
+#
+# IMPORTANT: this job runs on a SELF-HOSTED runner (the repo owner's own
+# PC). The official server's firewall blocks all requests from
+# data-centre IPs (GitHub's cloud runners get HTTP 403, verified
+# 2026-12-09 with both plain requests and a real Chrome), while normal
+# home connections are allowed. GitHub still schedules and records the
+# runs; the work itself happens on the home PC whenever it is on.
 
 on:
   schedule:
@@ -27,7 +34,7 @@ concurrency:
 
 jobs:
   update:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       - uses: actions/checkout@v4
 
@@ -39,12 +46,11 @@ jobs:
         run: python3 tools/test_parser.py
 
       - name: Install a real Chrome for the robot
-        # The official server's firewall refuses plain data requests from
-        # data-centre servers (HTTP 403), so the robot carries a real
-        # browser and can visit exactly like a normal visitor.
+        # Kept as a fallback: if a plain request is ever refused from
+        # this connection too, the robot retries through a real browser.
         run: |
           pip install playwright
-          playwright install --with-deps chromium
+          playwright install chromium
 
       - name: Fetch official timings and update data files
         env:
