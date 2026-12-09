@@ -98,8 +98,28 @@ def test_api_payload():
     print("API payload parsing OK")
 
 
+def test_find_routes_real_shape():
+    import etransit_api
+
+    payload = {"code": 200, "success": True, "data": {
+        "districts": [{"id": 118, "name": "Talagang"}],
+        "lines": {"district-118": [{"id": 79, "line_name": "PTC Electric Bus (TLG)"}]},
+        "routes": [
+            {"id": 660, "headsign": "Nakka Kahout to Bypass Chowk", "line_id": 79},
+            {"id": 635, "headsign": "Talagang to Multan Khurd", "line_id": 79},
+            {"id": 636, "headsign": "Talagang to Tarhadda", "line_id": 79},
+            {"id": 999, "headsign": "Some Other Route", "line_id": 12},
+        ],
+    }}
+    routes = etransit_api.find_routes(payload, 79)
+    assert [r["id"] for r in routes] == [660, 635, 636], routes
+    assert routes[0]["name"] == "Nakka Kahout to Bypass Chowk"
+    print("find_routes (real payload shape) OK")
+
+
 if __name__ == "__main__":
     test_route1_clean_grid()
     test_route3_merged_grid()
     test_api_payload()
+    test_find_routes_real_shape()
     print("all parser tests passed")
