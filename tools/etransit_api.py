@@ -1,4 +1,4 @@
-# greenline robot v9
+# greenline robot v10
 """Client for the official Punjab e-Transit backend API.
 
 Found in the official site's own JavaScript (2026-12-09):
@@ -19,6 +19,8 @@ then changes nothing on the website.
 import json
 import os
 import re
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -46,8 +48,22 @@ def _request(method, path, body=None):
             "Origin": "https://etransit.punjab.gov.pk",
         },
     )
-    with urllib.request.urlopen(req, timeout=60) as r:
-        payload = json.loads(r.read().decode("utf-8", "replace"))
+    # The official server is sometimes slow (a real run timed out after
+    # 60s on 2026-12-09): retry transient network failures up to 3
+    # times. HTTP errors (e.g. 403) are not retried; callers handle them.
+    payload = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                payload = json.loads(r.read().decode("utf-8", "replace"))
+            break
+        except urllib.error.HTTPError:
+            raise
+        except (urllib.error.URLError, OSError) as exc:
+            if attempt == 2:
+                raise
+            print(f"request attempt {attempt + 1} failed ({exc}); retrying...")
+            time.sleep(5)
     if DEBUG_DIR:
         DEBUG_DIR.mkdir(parents=True, exist_ok=True)
         name = re.sub(r"[^A-Za-z0-9]+", "_", path).strip("_")
