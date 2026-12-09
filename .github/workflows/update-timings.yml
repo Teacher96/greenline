@@ -17,11 +17,12 @@ name: Update bus timings
 # 2026-12-09 with both plain requests and a real Chrome), while normal
 # home connections are allowed. GitHub still schedules and records the
 # runs; the work itself happens on the home PC whenever it is on.
-# Windows notes: run steps use Git Bash (my scripts are bash). Python
-# is installed ONCE by hand from python.org (with "Add python.exe to
-# PATH") -- actions/setup-python is deliberately NOT used: its
-# installer fails on this PC (registry access, and a space in the
-# Windows user name "MATI SHEIKH" breaks its scripts).
+# Windows notes: steps run in PowerShell (the Windows default) --
+# Git Bash could not see the PC's Python, PowerShell can. Python is
+# the PC's own install from python.org -- actions/setup-python is
+# deliberately NOT used: its installer fails on this PC (registry
+# access, and a space in the Windows user name "MATI SHEIKH" breaks
+# its scripts).
 
 on:
   schedule:
@@ -41,9 +42,6 @@ concurrency:
 jobs:
   update:
     runs-on: self-hosted
-    defaults:
-      run:
-        shell: bash
     steps:
       - uses: actions/checkout@v4
 
@@ -76,13 +74,15 @@ jobs:
 
       - name: Commit and publish if timings changed
         run: |
-          if git diff --quiet -- data.js index.html; then
-            echo "No changes -- site already up to date."
-          else
-            git config user.name "timings-robot"
-            git config user.email "actions@github.com"
-            git add data.js index.html
-            git commit -m "Update bus timings from official e-Transit data"
-            git push
-            echo "Updated timings published."
-          fi
+          git diff --quiet -- data.js index.html
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "No changes -- site already up to date."
+            exit 0
+          }
+          git config user.name "timings-robot"
+          git config user.email "actions@github.com"
+          git add data.js index.html
+          git commit -m "Update bus timings from official e-Transit data"
+          git push
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Write-Host "Updated timings published."
