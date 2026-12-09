@@ -1,4 +1,4 @@
-# greenline robot v8
+# greenline robot v9
 """Client for the official Punjab e-Transit backend API.
 
 Found in the official site's own JavaScript (2026-12-09):
@@ -172,14 +172,24 @@ def parse_direction(block):
     for s in stops_raw:
         stops.append(_stop_name(s))
         per_stop.append(_stop_times(s))
-    n_trips = max(len(t) for t in per_stop)
-    # A stop can legitimately carry fewer values (e.g. a terminus the
-    # bus only reaches on some trips): pad with its own last time.
-    for t in per_stop:
+    # The direction's trip count is the count most stops agree on.
+    counts = [len(t) for t in per_stop]
+    n_trips = max(set(counts), key=counts.count)
+    for i, t in enumerate(per_stop):
         if not t:
-            raise ValueError(f"stop with no timings at all: {stops[per_stop.index(t)]!r}")
-        while len(t) < n_trips:
-            t.append(t[-1])
+            raise ValueError(f"stop with no timings at all: {stops[i]!r}")
+        if len(t) == 2 * n_trips:
+            # Shared terminus (Tarhadda): this stop carries BOTH
+            # directions' times interleaved as (arrival, departure)
+            # pairs. As the LAST stop we need the arrivals [0::2];
+            # as the FIRST stop we need the departures [1::2].
+            per_stop[i] = t[1::2] if i == 0 else t[::2]
+        elif len(t) > n_trips:
+            per_stop[i] = t[:n_trips]
+        # A stop can legitimately carry fewer values (e.g. a terminus
+        # the bus only reaches on some trips): pad with its last time.
+        while len(per_stop[i]) < n_trips:
+            per_stop[i].append(per_stop[i][-1])
     trips = [[per_stop[i][k] for i in range(len(stops))] for k in range(n_trips)]
     return {"stops": stops, "trips": trips}
 
