@@ -17,10 +17,11 @@ name: Update bus timings
 # 2026-12-09 with both plain requests and a real Chrome), while normal
 # home connections are allowed. GitHub still schedules and records the
 # runs; the work itself happens on the home PC whenever it is on.
-# Windows notes: run steps use Git Bash (my scripts are bash), and the
-# PC's PowerShell execution policy must allow local scripts
-# (Set-ExecutionPolicy -Scope CurrentUser RemoteSigned) so that
-# actions/setup-python can install Python.
+# Windows notes: run steps use Git Bash (my scripts are bash). Python
+# is installed ONCE by hand from python.org (with "Add python.exe to
+# PATH") -- actions/setup-python is deliberately NOT used: its
+# installer fails on this PC (registry access, and a space in the
+# Windows user name "MATI SHEIKH" breaks its scripts).
 
 on:
   schedule:
@@ -46,9 +47,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      - name: Check Python (installed once by hand from python.org)
+        run: python --version
 
       - name: Run parser tests
         run: python tools/test_parser.py
