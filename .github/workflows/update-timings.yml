@@ -38,6 +38,14 @@ jobs:
       - name: Run parser tests
         run: python3 tools/test_parser.py
 
+      - name: Install a real Chrome for the robot
+        # The official server's firewall refuses plain data requests from
+        # data-centre servers (HTTP 403), so the robot carries a real
+        # browser and can visit exactly like a normal visitor.
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
       - name: Fetch official timings and update data files
         env:
           API_DEBUG_DIR: api_debug
