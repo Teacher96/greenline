@@ -1,3 +1,4 @@
+# greenline robot v8
 """Client for the official Punjab e-Transit backend API.
 
 Found in the official site's own JavaScript (2026-12-09):
@@ -57,13 +58,19 @@ def _request(method, path, body=None):
 
 
 def to_12h(value):
-    """Normalise any API time value to 'hh:mm AM/PM'."""
+    """Normalise any API time value to 'hh:mm AM/PM'.
+
+    Accepts: "06:00 AM", "6:00", "18:30", "18:30:00", minutes since
+    midnight, and full datetimes like "2026-12-09 06:00:00" or
+    "2026-12-09T06:00:00" (the live API returns datetimes -- verified
+    from a real response on 2026-12-09).
+    """
     if isinstance(value, (int, float)):  # minutes since midnight
         total = int(value)
         h, m = divmod(total, 60)
     else:
         s = str(value).strip().upper()
-        mobj = re.match(r"^(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)?$", s)
+        mobj = re.search(r"(\d{1,2}):(\d{2})(?::\d{2}(?:\.\d+)?)?\s*(AM|PM)?\s*$", s)
         if not mobj:
             raise ValueError(f"unrecognised time value: {value!r}")
         h, m, ap = int(mobj.group(1)), int(mobj.group(2)), mobj.group(3)
@@ -166,8 +173,13 @@ def parse_direction(block):
         stops.append(_stop_name(s))
         per_stop.append(_stop_times(s))
     n_trips = max(len(t) for t in per_stop)
-    if any(len(t) != n_trips for t in per_stop):
-        raise ValueError("stops have different numbers of trip timings")
+    # A stop can legitimately carry fewer values (e.g. a terminus the
+    # bus only reaches on some trips): pad with its own last time.
+    for t in per_stop:
+        if not t:
+            raise ValueError(f"stop with no timings at all: {stops[per_stop.index(t)]!r}")
+        while len(t) < n_trips:
+            t.append(t[-1])
     trips = [[per_stop[i][k] for i in range(len(stops))] for k in range(n_trips)]
     return {"stops": stops, "trips": trips}
 

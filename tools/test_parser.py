@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# greenline robot v8
 """Offline tests for timetable_parser using the timetable values verified
 on the live official page on 2026-12-09. Run: python3 tools/test_parser.py
 """
@@ -95,6 +96,10 @@ def test_api_payload():
     assert etransit_api.to_12h("00:00") == "12:00 AM"
     assert etransit_api.to_12h("12:00 PM") == "12:00 PM"
     assert etransit_api.to_12h(795) == "01:15 PM"
+    # the live API returns full datetimes (verified 2026-12-09)
+    assert etransit_api.to_12h("2026-12-09 06:00:00") == "06:00 AM"
+    assert etransit_api.to_12h("2026-12-09T18:30:00") == "06:30 PM"
+    assert etransit_api.to_12h("2026-12-09 12:00:00") == "12:00 PM"
     print("API payload parsing OK")
 
 
