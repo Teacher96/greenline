@@ -33,7 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import etransit_api
-from etransit_api import BASE, LINE_ID, find_line, parse_schedules
+from etransit_api import BASE, LINE_ID, find_routes, parse_schedules
 from timetable_parser import base_name, validate_dataset
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -44,18 +44,12 @@ PLANNER_URL = "https://etransit.punjab.gov.pk/public/route-planner?city=118&line
 def fetch_routes(request_fn):
     """request_fn(method, path, body=None) -> parsed JSON payload."""
     districts = request_fn("GET", "/home-page/districts-with-lines?page=planner")
-    _, routes = find_line(districts, LINE_ID)
     out = []
-    for route in routes:
-        route_id = etransit_api._first(route, ["id", "main_route_id", "route_id"])
-        name = etransit_api._first(route, ["name", "title", "route_name", "label"])
-        if route_id is None or name is None:
-            raise ValueError(f"route entry missing id/name: {str(route)[:120]}")
+    for route in find_routes(districts, LINE_ID):
         payload = request_fn("POST", "/home-page/get-line-schedules",
-                             {"line_id": LINE_ID, "main_route_id": route_id})
+                             {"line_id": LINE_ID, "main_route_id": route["id"]})
         fwd, bwd = parse_schedules(payload)
-        out.append({"name": re.sub(r"\s+", " ", str(name)).strip(),
-                    "forward": fwd, "backward": bwd})
+        out.append({"name": route["name"], "forward": fwd, "backward": bwd})
     if not out:
         raise ValueError("no routes returned by the official API")
     return out
