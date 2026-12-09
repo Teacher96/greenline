@@ -49,8 +49,10 @@ def _request(method, path, body=None):
         payload = json.loads(r.read().decode("utf-8", "replace"))
     if DEBUG_DIR:
         DEBUG_DIR.mkdir(parents=True, exist_ok=True)
-        name = re.sub(r"[^A-Za-z0-9]+", "_", path).strip("_") + ".json"
-        (DEBUG_DIR / name).write_text(json.dumps(payload, indent=1)[:200000])
+        name = re.sub(r"[^A-Za-z0-9]+", "_", path).strip("_")
+        if body and body.get("main_route_id") is not None:
+            name += f"_route{body['main_route_id']}"
+        (DEBUG_DIR / (name + ".json")).write_text(json.dumps(payload, indent=1)[:400000])
     return payload
 
 
@@ -90,14 +92,36 @@ def _walk(node):
             yield from _walk(v)
 
 
-def find_line(payload, line_id=LINE_ID):
-    """Locate the line object (with its routes) anywhere in the payload."""
+def find_routes(payload, line_id=LINE_ID):
+    """Return [{"id": route_id, "name": headsign}, ...] for our line.
+
+    Real payload shape (verified 2026-12-09 from the live API):
+      {"data": {"districts": [...],
+                "lines": {"district-118": [{"id": 79, ...}]},
+                "routes": [{"id": 660, "headsign": "Nakka Kahout to ...",
+                            "line_id": 79}, ...]}}
+    """
+    data = payload.get("data", payload) if isinstance(payload, dict) else payload
+    routes = data.get("routes") if isinstance(data, dict) else None
+    if isinstance(routes, list):
+        mine = [
+            {"id": r["id"], "name": re.sub(r"\s+", " ", str(r.get("headsign", ""))).strip()}
+            for r in routes
+            if isinstance(r, dict) and str(r.get("line_id")) == str(line_id) and r.get("id") is not None
+        ]
+        if mine:
+            return mine
+    # Fallback: any dict with our line id that carries a routes list.
     for d in _walk(payload):
         if str(d.get("id")) == str(line_id):
-            routes = _first(d, ["routes", "main_routes", "line_routes", "route"])
-            if isinstance(routes, list) and routes:
-                return d, routes
-    raise ValueError(f"line {line_id} with routes not found in districts payload")
+            rs = _first(d, ["routes", "main_routes", "line_routes", "route"])
+            if isinstance(rs, list) and rs:
+                return [{"id": _first(r, ["id", "main_route_id", "route_id"]),
+                         "name": _first(r, ["headsign", "name", "title", "route_name"])}
+                        for r in rs]
+    raise ValueError(
+        f"routes for line {line_id} not found; top-level keys="
+        f"{list(data) if isinstance(data, dict) else type(data)}")
 
 
 def _stop_name(stop):
@@ -112,7 +136,10 @@ def _stop_name(stop):
 def _stop_times(stop):
     raw = _first(stop, ["timings", "times", "schedules", "start_times", "start_time"])
     if raw is None:
-        raise ValueError(f"stop without timings: {str(stop)[:120]}")
+        raise ValueError(
+            f"stop without timings; keys="
+            f"{list(stop) if isinstance(stop, dict) else type(stop)}; "
+            f"sample={str(stop)[:200]}")
     if not isinstance(raw, list):
         raw = [raw]
     times = []
@@ -125,9 +152,15 @@ def _stop_times(stop):
 
 def parse_direction(block):
     """One direction block -> {"stops": [...], "trips": [[...], ...]}."""
-    stops_raw = _first(block, ["stops", "stop", "stations", "route_stops"])
+    if isinstance(block, list):
+        stops_raw = block
+    else:
+        stops_raw = _first(block, ["stops", "stop", "stations", "route_stops", "stops_data"])
     if not isinstance(stops_raw, list) or not stops_raw:
-        raise ValueError("direction block has no stops list")
+        raise ValueError(
+            "direction block has no stops list; keys="
+            f"{list(block) if isinstance(block, dict) else type(block)}; "
+            f"sample={str(block)[:200]}")
     stops, per_stop = [], []
     for s in stops_raw:
         stops.append(_stop_name(s))
@@ -153,20 +186,14 @@ def parse_schedules(payload):
 def fetch_all(line_id=LINE_ID):
     """Return [{"name": route_name, "forward": dir, "backward": dir}, ...]."""
     districts = _request("GET", "/home-page/districts-with-lines?page=planner")
-    _, routes = find_line(districts, line_id)
     out = []
-    for route in routes:
-        route_id = _first(route, ["id", "main_route_id", "route_id"])
-        name = _first(route, ["name", "title", "route_name", "label"])
-        if route_id is None or name is None:
-            raise ValueError(f"route entry missing id/name: {str(route)[:120]}")
+    for route in find_routes(districts, line_id):
         payload = _request(
             "POST", "/home-page/get-line-schedules",
-            {"line_id": line_id, "main_route_id": route_id},
+            {"line_id": line_id, "main_route_id": route["id"]},
         )
         fwd, bwd = parse_schedules(payload)
-        out.append({"name": re.sub(r"\s+", " ", str(name)).strip(),
-                    "forward": fwd, "backward": bwd})
+        out.append({"name": route["name"], "forward": fwd, "backward": bwd})
     if not out:
         raise ValueError("no routes returned by the official API")
     return out
