@@ -12,16 +12,21 @@ name: Update bus timings
 # inspected in the Actions tab.
 #
 # IMPORTANT: this job runs on a SELF-HOSTED runner (the repo owner's own
-# PC). The official server's firewall blocks all requests from
+# Windows PC). The official server's firewall blocks all requests from
 # data-centre IPs (GitHub's cloud runners get HTTP 403, verified
 # 2026-12-09 with both plain requests and a real Chrome), while normal
 # home connections are allowed. GitHub still schedules and records the
 # runs; the work itself happens on the home PC whenever it is on.
+# Windows notes: run steps use Git Bash (my scripts are bash), and the
+# PC's PowerShell execution policy must allow local scripts
+# (Set-ExecutionPolicy -Scope CurrentUser RemoteSigned) so that
+# actions/setup-python can install Python.
 
 on:
   schedule:
     # Every 4 hours (UTC) = 05:15, 09:15, 13:15, 17:15, 21:15, 01:15 PKT.
     # Timings usually change once a day; this catches the change quickly.
+    # (Runs only while the home PC is on and the runner is listening.)
     - cron: "15 1,5,9,13,17,21 * * *"
   workflow_dispatch: {}   # allows a manual run from the Actions tab
 
@@ -35,6 +40,9 @@ concurrency:
 jobs:
   update:
     runs-on: self-hosted
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
 
@@ -43,19 +51,19 @@ jobs:
           python-version: "3.12"
 
       - name: Run parser tests
-        run: python3 tools/test_parser.py
+        run: python tools/test_parser.py
 
       - name: Install a real Chrome for the robot
         # Kept as a fallback: if a plain request is ever refused from
         # this connection too, the robot retries through a real browser.
         run: |
-          pip install playwright
-          playwright install chromium
+          python -m pip install playwright
+          python -m playwright install chromium
 
       - name: Fetch official timings and update data files
         env:
           API_DEBUG_DIR: api_debug
-        run: python3 tools/update_timings.py
+        run: python tools/update_timings.py
 
       - name: Save raw API responses (for inspection)
         if: always()
