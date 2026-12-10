@@ -73,16 +73,8 @@ jobs:
           retention-days: 14
 
       - name: Commit and publish if timings changed
-        run: |
-          git diff --quiet -- data.js index.html
-          if ($LASTEXITCODE -eq 0) {
-            Write-Host "No changes -- site already up to date."
-            exit 0
-          }
-          git config user.name "timings-robot"
-          git config user.email "actions@github.com"
-          git add data.js index.html
-          git commit -m "Update bus timings from official e-Transit data"
-          git push
-          if ($LASTEXITCODE -ne 0) { exit 1 }
-          Write-Host "Updated timings published."
+        # Published through the GitHub API (tools/publish.py), NOT local
+        # git: this PC has no git on its PATH (verified 2026-12-10).
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/publish.py
