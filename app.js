@@ -1,4 +1,10 @@
-(()=>{
+(async()=>{
+/* ---- live timetable: timetable.json is refreshed automatically by GitHub; the copy built into this page is the safety net ---- */
+const OKT=/^\d{2}:\d{2} (AM|PM)$/;
+const validTT=d=>{try{return !!d&&Array.isArray(d.routes)&&d.routes.length>=1&&d.routes.every(r=>Array.isArray(r.directions)&&r.directions.length===2&&r.directions.every(x=>Array.isArray(x.stops)&&x.stops.length>=2&&Array.isArray(x.trips)&&x.trips.length>=1&&x.trips.every(t=>Array.isArray(t)&&t.length===x.stops.length&&t.every(s=>OKT.test(s)))))}catch(e){return false}};
+let ttUpdated='';
+try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),5000);const r=await fetch('timetable.json?v='+Date.now(),{cache:'no-store',signal:ac.signal});clearTimeout(to);
+if(r.ok){const j=await r.json();if(validTT(j)){window.GREEN_BUS=j;ttUpdated=j.updated||''}else console.warn('[timetable] file looks invalid — using built-in timetable')}}catch(e){console.warn('[timetable] could not load timetable.json — using built-in timetable')}
 const D=window.GREEN_BUS,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover)').matches;
@@ -27,6 +33,8 @@ const fmtS=s=>tf(fmtT(s));
 const flap=t=>[...t].map((c,i)=>`<i style="--i:${i}">${c}</i>`).join('');
 const flapT=t=>lang==='ur'?`<span class="bt">${tf(t)}</span>`:`<span class="flap">${flap(t.slice(0,5))}</span><span class="ap">${t.slice(6)}</span>`;
 const E={
+step1:'Choose a route',step2:'Choose direction',dFrom:'From',dTo:'To',
+ttUpd:d=>`Timetable updated: ${d}`,
 cFirst:x=>'First bus '+x,cLast:x=>'Last bus '+x,aBig:'Aa',aNorm:'Aa',
 skip:'Skip to content',brand:'TALAGANG <b>GREEN BUS</b>',nPlan:'Plan',nLines:'Lines',nExplore:'Map & Timetable',nInfo:'Info',nFb:'Feedback',bPlan:'Plan',bLines:'Lines',bMap:'Map',bInfo:'Info',bFb:'Feedback',
 aTheme:'Toggle dark mode',aFs:'Change text size',aLang:'Switch to Urdu',aHome:'Talagang Green Bus home',aNav:'Main',aQuick:'Quick navigation',aTop:'Back to top',aSwap:'Swap start and destination',aMail:'Email',aWa:'WhatsApp',aCall:'Call',
@@ -59,6 +67,8 @@ direct:l=>`Direct · ${l}`,pride:(n,m)=>`${n} stops · about ${m} min on board`,
 chg:c=>`One change at ${c}`,chgT:(h,tm)=>`Total about ${h} · arrive ${tm}`,chgS:(n,l,d,a)=>`<b>Route ${n}</b> (${l}) — depart <b>${d}</b>, arrive ${a}`,chgH:'Based on timetable times; allow a little extra time to change buses.',
 pNo:(a,b)=>`No bus connection found from ${a} to ${b} in the available timetable.`,pTwo:'Please choose two different stops.',cdPast:'departed',cdNow:'now'},
 U={
+step1:'اپنا روٹ چنیں',step2:'کس طرف جانا ہے؟',dFrom:'کہاں سے',dTo:'کہاں تک',
+ttUpd:d=>`اوقات آخری بار بدلے: ${d}`,
 cFirst:x=>`پہلی بس ${x}`,cLast:x=>`آخری بس ${x}`,aBig:'بڑا',aNorm:'عام',
 skip:'اصل صفحے پر جائیں',brand:'تلہ گنگ <b>گرین بس</b>',nPlan:'بس تلاش کریں',nLines:'روٹ',nExplore:'اوقات اور نقشہ',nInfo:'معلومات',nFb:'آپ کی رائے',bPlan:'تلاش',bLines:'روٹ',bMap:'اوقات',bInfo:'معلومات',bFb:'رائے',
 aTheme:'رنگ بدلیں',aFs:'لکھائی کا سائز بدلیں',aLang:'انگریزی',aHome:'پہلا صفحہ',aNav:'مینو',aQuick:'جلدی راستہ',aTop:'اوپر جائیں',aSwap:'جگہیں بدلیں',aMail:'ای میل',aWa:'واٹس ایپ',aCall:'فون کریں',
@@ -108,6 +118,8 @@ setTheme(store.get('tgb-theme')||(matchMedia('(prefers-color-scheme:dark)').matc
 $('#thBtn').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark',true);
 const FS=[100,112,125];let fi=+store.get('tgb-fs')||0;const setFs=()=>{root.style.setProperty('--fs',FS[fi]+'%');store.set('tgb-fs',fi);$('#fsBtn').textContent=lang==='ur'?t(fi<2?'aBig':'aNorm'):'Aa'};setFs();$('#fsBtn').onclick=()=>{fi=(fi+1)%3;setFs()};
 /* ---------- static i18n ---------- */
+const fmtUpd=()=>{try{return new Date(ttUpdated).toLocaleString('en-GB',{timeZone:'Asia/Karachi',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true})}catch(e){return''}};
+function drawUpd(){const el=$('#ttUpd');if(el)el.textContent=ttUpdated&&fmtUpd()?t('ttUpd',fmtUpd()):''}
 function applyStatic(){root.lang=lang;setFs();root.dir=lang==='ur'?'rtl':'ltr';
 $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-ih]').forEach(e=>e.innerHTML=t(e.dataset.ih));$$('[data-iph]').forEach(e=>e.placeholder=t(e.dataset.iph));$$('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));
 document.title=t('title');$('meta[name=description]').content=t('desc');$('#lgBtn').textContent=lang==='ur'?'English':'اردو'}
@@ -124,13 +136,30 @@ const ld=$('#ldots');ld.innerHTML=D.routes.map((_,i)=>`<i class="${i?'':'on'}"><
 cards.addEventListener('scroll',()=>{const c=cards.firstElementChild;if(!c)return;const i=Math.round(Math.abs(cards.scrollLeft)/(c.offsetWidth+14));[...ld.children].forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
 /* ---------- explorer state ---------- */
 let ln=0,dr=0,tab='map',ct=0,full=false,sel=-1,hl=null,view='diag',M=null;
+let rselKey='',dirKey='',lastLn=-1;
 const cur=()=>D.routes[ln].directions[dr];
 function stopLive(d,i,now){let nx=null,pv=null;for(let k=0;k<d.S.length;k++){const a=d.S[k][i];if(a>=now-20){if(!nx||a<nx.a)nx={a,k}}else if(pv===null||a>pv)pv=a}
 if(!nx)return{c:'done',t:t('sDone',tf(d.trips[0][i]))};const diff=nx.a-now,st=now>=d.S[nx.k][0],pr=pv!==null&&now-pv<600?t('sPrev',agoH(now-pv)):'';
 if(diff<=60)return{c:'now',t:i===0?t('sDep'):t('sArr')};if(st)return{c:'near',t:t('sNear',inH(diff),pr)};return{c:'next',t:t(i===0?'sNextD':'sNextA',inH(diff),tf(d.trips[nx.k][i]),pr)}}
+/* ---------- route picker: step 1 (route tiles) + step 2 (direction cards) ---------- */
+const shortName=r=>{const x=r.directions[0];return `<span>${esc(trn(x.from))}</span><em>⇄</em><span>${esc(trn(x.to))}</span>`};
+function moveInd2(){const el=$('#lpills');if(!el)return;const ind=el.querySelector('.rsel-ind'),b=el.querySelectorAll('.rt2')[ln];if(!ind||!b)return;
+ind.style.width=b.offsetWidth+'px';ind.style.height=b.offsetHeight+'px';ind.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;ind.style.setProperty('--c',D.routes[ln].color);
+$('#rlink').style.setProperty('--lx',(b.offsetLeft+b.offsetWidth/2)+'px')}
+function drawRSel(){const el=$('#lpills');
+if(rselKey!==lang){rselKey=lang;el.innerHTML='<i class="rsel-ind" aria-hidden="true"></i>'+D.routes.map((x,i)=>`<button class="rt2" style="--c:${x.color}" role="tab" data-l="${i}" aria-label="${esc(routeName(x))}"><b class="rn2">${x.no}</b><span class="rname">${shortName(x)}</span></button>`).join('')}
+el.querySelectorAll('.rt2').forEach((b,i)=>{b.setAttribute('aria-selected',i===ln);b.classList.toggle('on',i===ln)});
+$('#rsel').style.setProperty('--c',D.routes[ln].color);moveInd2();
+if(lastLn!==ln){lastLn=ln;const lk=$('#rlink');lk.classList.remove('go');void lk.offsetWidth;lk.classList.add('go')}}
+function drawDirs(){const r=D.routes[ln],el=$('#dseg'),key=lang+ln;
+if(dirKey!==key||!el.children.length){dirKey=key;el.innerHTML=r.directions.map((x,i)=>`<button class="dw in" style="--i:${i}" data-d="${i}" aria-label="${esc(dirLabel(x))}"><span class="dnum">${i+1}</span><span class="dend"><small>${t('dFrom')}</small><b>${esc(trn(x.from))}</b></span><span class="dtrack" aria-hidden="true"><svg class="bus dbus" viewBox="0 0 320 130"><use href="#busSym"/></svg></span><span class="dend e"><small>${t('dTo')}</small><b>${esc(trn(x.to))}</b></span><span class="dlive" data-d="${i}"></span></button>`).join('');
+const s2=$('#step2');s2.classList.remove('go');void s2.offsetWidth;s2.classList.add('go')}
+[...el.children].forEach((b,i)=>{b.classList.toggle('on',i===dr);b.setAttribute('aria-pressed',i===dr)})}
+function updRSel(now){$$('#lpills .rt2').forEach((b,i)=>b.classList.toggle('live',D.routes[i].directions.some(d=>active(d,now).length>0)));
+const r=D.routes[ln];$$('#dseg .dlive').forEach(el=>{const d=r.directions[+el.dataset.d];if(!d)return;const n=active(d,now).length,k=d.S.findIndex(s=>s[0]>now);
+setH(el,`<i class="gd ${n?'on':''}"></i>${n?t('clRun',n):k>-1?t('clNext',inH(d.S[k][0]-now)):t('clEnd')}`)})}
 function drawX(){const r=D.routes[ln];
-$('#lpills').innerHTML=D.routes.map((x,i)=>`<button class="lp" style="--c:${x.color}" aria-pressed="${i===ln}" data-l="${i}"><b>${x.no}</b>${esc(routeName(x))}</button>`).join('');
-$('#dseg').innerHTML=r.directions.map((x,i)=>`<button aria-pressed="${i===dr}" data-d="${i}">${esc(dirLabel(x))}</button>`).join('');
+drawRSel();drawDirs();
 $$('#xtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));$('#pmap').hidden=tab!=='map';$('#ptt').hidden=tab!=='tt';
 tab==='map'?drawMap():drawTT();tick()}
 /* ---------- animated route map ---------- */
@@ -260,7 +289,7 @@ function fbDone(){const dn=$('#fbDone');dn.hidden=false;dn.classList.remove('go'
 if(!reduce){$('#cfs').innerHTML=Array.from({length:18},(_,i)=>`<i style="--dx:${(Math.random()*2-1)*180}px;--dy:${-60-Math.random()*160}px;--r:${Math.random()*540}deg;--dl:${.9+Math.random()*.4}s"></i>`).join('')}}
 $('#fbAgain').onclick=()=>{$('#fbDone').hidden=true;$('#fbMsg').value='';$('#fbName').value='';$('#fbEmail').value='';rating=0;tagSel.clear();drawFbCtl();fbProg();fbErr('')};
 /* ---------- tick ---------- */
-function tick(){const now=nowS();updStatus(now);updCards(now);if(tab==='map'){updMap(now);updStopInfo(now)}else{updStops(now);syncSheet()}
+function tick(){const now=nowS();updStatus(now);updCards(now);updRSel(now);if(tab==='map'){updMap(now);updStopInfo(now)}else{updStops(now);syncSheet()}
 $$('.cdn').forEach(el=>{const df=+el.dataset.s-now;el.textContent=df<=-20?t('cdPast'):df<=60?t('cdNow'):inH(df)})}
 /* ---------- premium scrolling & effects ---------- */
 let sid=0;function smoothTo(el,dur=950){const y=typeof el==='number'?el:Math.max(0,el.getBoundingClientRect().top+scrollY-70),y0=scrollY,id=++sid;if(reduce){scrollTo(0,y);return}
@@ -268,7 +297,7 @@ const t0=performance.now(),ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;(function
 ['wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{sid++},{passive:true}));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1),el=id==='home'?0:document.getElementById(id);if(el===null)return;e.preventDefault();smoothTo(el||0);history.replaceState(null,'','#'+id)});
 $('#top').onclick=()=>smoothTo(0,800);
-document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&navigator.vibrate&&e.target.closest('.btn,.chip,.lp,.seg button,.seg2 button,.xtabs button,.bnav a,.st,.lc,.swap,.rate button,.tag'))navigator.vibrate(8);const b=e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect(),s=document.createElement('span'),z=Math.max(r.width,r.height)*2;s.className='rip';s.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)});
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&navigator.vibrate&&e.target.closest('.btn,.chip,.lp,.seg button,.seg2 button,.xtabs button,.bnav a,.st,.lc,.swap,.rate button,.tag,.rt2,.dw'))navigator.vibrate(8);const b=e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect(),s=document.createElement('span'),z=Math.max(r.width,r.height)*2;s.className='rip';s.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)});
 const hero=$('#home');
 if(fine&&!reduce){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')});
 cards.addEventListener('pointermove',e=>{const c=e.target.closest('.lc');if(!c||e.pointerType!=='mouse')return;const r=c.getBoundingClientRect();c.style.setProperty('--rx',(-((e.clientY-r.top)/r.height-.5)*7)+'deg');c.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*9)+'deg')});
@@ -287,13 +316,13 @@ hd.classList.toggle('scrolled',y>20);$('#top').classList.toggle('show',y>700);pr
 rb.classList.add('go');rs.classList.add('go');clearTimeout(goT);goT=setTimeout(()=>{rb.classList.remove('go');rs.classList.remove('go')},180)};
 $$('.feat article,#faq details').forEach((el,i)=>el.style.setProperty('--d',(i%4)*.08+'s'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');io.unobserve(el);if(el.matches('.lc'))setTimeout(()=>el.classList.remove('rv','in'),1500)}),{threshold:.1});
-let wasMode=null;addEventListener('resize',()=>{onScroll();const cw=$('#mapbox').clientWidth;if(tab==='map'&&cw>0){const m=modeOf(cw);if(wasMode!==null&&m!==wasMode){drawMap();tick()}wasMode=m}moveInd(((links.find(l=>l.classList.contains('on'))||{}).hash||'').slice(1))});
+let wasMode=null;addEventListener('resize',()=>{onScroll();moveInd2();const cw=$('#mapbox').clientWidth;if(tab==='map'&&cw>0){const m=modeOf(cw);if(wasMode!==null&&m!==wasMode){drawMap();tick()}wasMode=m}moveInd(((links.find(l=>l.classList.contains('on'))||{}).hash||'').slice(1))});
 addEventListener('scroll',onScroll,{passive:true});
 /* ---------- language switch with transition ---------- */
 let fontLink=null;function loadUrFont(){if(!fontLink){fontLink=document.createElement('link');fontLink.rel='stylesheet';fontLink.href='https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap';document.head.appendChild(fontLink)}
 const ld=f=>document.fonts?document.fonts.load(`16px "${f}"`,'تلہ گنگ').catch(()=>0):Promise.resolve();
 return Promise.race([Promise.all([ld('Noto Naskh Arabic'),ld('Noto Nastaliq Urdu')]),new Promise(r=>setTimeout(r,1800))])}
-function renderAll(){if(lang==='ur')tab='tt';applyStatic();drawH1();fillSel();drawRecent();renderCards(false);drawFbCtl();fbProg();msgNow='';$('#gframe').innerHTML='';const sg=$('#gbox');if(view==='g')$('#vseg [data-v=diag]').click();
+function renderAll(){if(lang==='ur')tab='tt';applyStatic();drawUpd();drawH1();fillSel();drawRecent();renderCards(false);drawFbCtl();fbProg();msgNow='';$('#gframe').innerHTML='';const sg=$('#gbox');if(view==='g')$('#vseg [data-v=diag]').click();
 sel=sel;drawX();if(lastPlan&&$('#result').innerHTML)plan(lastPlan[0],lastPlan[1],true);bus();moveInd(((links.find(l=>l.classList.contains('on'))||{}).hash||'#plan').slice(1))}
 async function setLang(l,anim){if(l===lang&&!anim)return;const urdu=l==='ur';if(urdu)await Promise.resolve();
 if(!anim||reduce){lang=l;store.set('tgb-lang',l);if(urdu)loadUrFont();renderAll();return}
@@ -304,10 +333,11 @@ await fx.animate([{transform:'translateX(0)'},{transform:`translateX(${to})`}],{
 $('#lgBtn').onclick=()=>setLang(lang==='ur'?'en':'ur',true);
 /* ---------- init ---------- */
 if(lang==='ur')loadUrFont();
-applyStatic();drawH1();fillSel();drawRecent();renderCards(true);drawFbCtl();fbProg();
+applyStatic();drawUpd();drawH1();fillSel();drawRecent();renderCards(true);drawFbCtl();fbProg();
 (()=>{const a=qp.get('from'),b=qp.get('to');if(a&&b&&names.includes(a)&&names.includes(b)){$('#fFrom').value=a;$('#fTo').value=b;plan(a,b,true)}})();
 $$('.rv').forEach(el=>io.observe(el));
 if(lang==='ur')tab='tt';
-drawX();wasMode=modeOf($('#mapbox').clientWidth);setInterval(()=>{if(!document.hidden)tick()},1000);onScroll();
-addEventListener('load',()=>setTimeout(()=>{const l=$('#loader');l.classList.add('hide');setTimeout(()=>l.remove(),700)},reduce?0:(narrow()?250:600)));
+drawX();wasMode=modeOf($('#mapbox').clientWidth);try{new ResizeObserver(moveInd2).observe($('#lpills'))}catch(e){}if(document.fonts)document.fonts.ready.then(moveInd2);setInterval(()=>{if(!document.hidden)tick()},1000);onScroll();
+const hideLoader=()=>setTimeout(()=>{const l=$('#loader');if(!l)return;l.classList.add('hide');setTimeout(()=>l.remove(),700)},reduce?0:(narrow()?250:600));
+document.readyState==='complete'?hideLoader():addEventListener('load',hideLoader);
 })();
