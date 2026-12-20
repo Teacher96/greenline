@@ -8,7 +8,12 @@
 <meta name="keywords" content="Talagang Green Bus, Talagang Electric Bus, Green Bus Routes in Talagang, Talagang Bus Timings, Talagang Electric Bus Schedule, تلہ گنگ گرین بس">
 <meta name="theme-color" content="#075B40"><meta name="color-scheme" content="light dark"><meta name="mobile-web-app-capable" content="yes"><meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website"><meta property="og:title" content="Talagang Green Bus — Plan, Map & Timings"><meta property="og:description" content="Plan your trip on Talagang's electric Green Bus. Routes, stops, countdowns and schedules in English and Urdu.">
-<link rel="icon" href="{{LOGO}}" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <style>
 {{CSS}}
 </style>
@@ -60,8 +65,14 @@
 </div></section>
 
 <section class="sec alt" id="explore"><div class="wrap">
-  <div class="head rv"><p class="eyebrow" data-i="kExplore">Interactive</p><h2 data-i="hExplore">Map &amp; Timetable</h2></div>
-  <div class="xbar rv"><div class="lps" id="lpills"></div><div class="seg" id="dseg"></div></div>
+  <div class="head rv"><p class="eyebrow" data-i="kExplore">Interactive</p><h2 data-i="hExplore">Map &amp; Timetable</h2><p class="tt-upd" id="ttUpd"></p></div>
+  <div class="rsel rv" id="rsel">
+    <p class="stp-h"><span class="stp-n">1</span><span data-i="step1">Choose a route</span></p>
+    <div class="rtiles" id="lpills" role="tablist"></div>
+    <div class="rlink" id="rlink" aria-hidden="true"><i class="ln"></i><i class="dt"></i></div>
+    <p class="stp-h two" id="step2"><span class="stp-n">2</span><span data-i="step2">Choose direction</span></p>
+    <div class="dways" id="dseg"></div>
+  </div>
   <div class="xtabs rv" id="xtabs" role="tablist"><button role="tab" data-t="map" aria-selected="true" data-i="tabMap">🗺️ Live map</button><button role="tab" data-t="tt" aria-selected="false" data-i="tabTT">🕐 Timetable</button></div>
   <div id="pmap" class="rv">
     <div class="eta-row"><div class="eta"><small id="etaL"></small><b id="eta">--:--:--</b></div><div class="msgs" id="msgs"></div></div>
